@@ -65,8 +65,8 @@ class Weather {
       current: CurrentWeather(
         time: parseCityTime(current['time'] as String),
         temperature: (current['temperature_2m'] as num).toDouble(),
-        apparentTemperature:
-            (current['apparent_temperature'] as num?)?.toDouble(),
+        apparentTemperature: (current['apparent_temperature'] as num?)
+            ?.toDouble(),
         humidity: (current['relative_humidity_2m'] as num?)?.toInt(),
         windSpeed: (current['wind_speed_10m'] as num?)?.toDouble(),
         weatherCode: (current['weather_code'] as num?)?.toInt() ?? 0,
@@ -80,8 +80,7 @@ class Weather {
               time: parseCityTime(hourlyTimes[i] as String),
               temperature: (hourlyTemps[i] as num).toDouble(),
               weatherCode: (hourlyCodes[i] as num?)?.toInt() ?? 0,
-              precipitationProbability:
-                  (hourlyRain?[i] as num?)?.toInt(),
+              precipitationProbability: (hourlyRain?[i] as num?)?.toInt(),
               isDay: (hourlyIsDay?[i] as num?) != 0,
             ),
       ],

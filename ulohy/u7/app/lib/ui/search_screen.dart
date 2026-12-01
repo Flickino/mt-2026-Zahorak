@@ -188,7 +188,11 @@ class _Message extends StatelessWidget {
           children: [
             Icon(icon, size: 48, color: color),
             const SizedBox(height: 12),
-            Text(text, textAlign: TextAlign.center, style: TextStyle(color: color)),
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: color),
+            ),
             if (action != null) ...[const SizedBox(height: 16), action!],
           ],
         ),

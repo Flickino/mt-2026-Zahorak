@@ -55,21 +55,21 @@ class SqliteCityRepository implements CityRepository {
   }
 
   static Map<String, Object?> _toRow(City city, int position) => {
-        'id': city.id,
-        'name': city.name,
-        'admin1': city.admin1,
-        'country': city.country,
-        'latitude': city.latitude,
-        'longitude': city.longitude,
-        'position': position,
-      };
+    'id': city.id,
+    'name': city.name,
+    'admin1': city.admin1,
+    'country': city.country,
+    'latitude': city.latitude,
+    'longitude': city.longitude,
+    'position': position,
+  };
 
   static City _fromRow(Map<String, Object?> row) => City(
-        id: row['id'] as int,
-        name: row['name'] as String,
-        admin1: row['admin1'] as String?,
-        country: row['country'] as String?,
-        latitude: (row['latitude'] as num).toDouble(),
-        longitude: (row['longitude'] as num).toDouble(),
-      );
+    id: row['id'] as int,
+    name: row['name'] as String,
+    admin1: row['admin1'] as String?,
+    country: row['country'] as String?,
+    latitude: (row['latitude'] as num).toDouble(),
+    longitude: (row['longitude'] as num).toDouble(),
+  );
 }

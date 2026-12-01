@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../data/measurement_repository.dart';
 import '../model/app_settings.dart';
 import '../model/temperature_unit.dart';
 import '../state/settings_controller.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key, required this.settings});
+  const SettingsScreen({super.key, required this.settings, this.history});
 
   final SettingsController settings;
+  final MeasurementRepository? history;
 
   @override
   Widget build(BuildContext context) {
@@ -93,6 +95,11 @@ class SettingsScreen extends StatelessWidget {
                 onSelectionChanged: (selection) =>
                     settings.setThemeMode(selection.single),
               ),
+              if (history != null) ...[
+                const SizedBox(height: 28),
+                const _SectionTitle('Moja história'),
+                _HistoryStorage(history: history!),
+              ],
             ],
           );
         },
@@ -111,6 +118,72 @@ class _SectionTitle extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+    );
+  }
+}
+
+/// Koľko vlastných meraní je uložených a ich zmazanie.
+class _HistoryStorage extends StatefulWidget {
+  const _HistoryStorage({required this.history});
+
+  final MeasurementRepository history;
+
+  @override
+  State<_HistoryStorage> createState() => _HistoryStorageState();
+}
+
+class _HistoryStorageState extends State<_HistoryStorage> {
+  late Future<int> _count = widget.history.countAll();
+
+  Future<void> _deleteAll() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Vymazať celú históriu?'),
+        content: const Text('Zmažú sa zapísané merania všetkých miest.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Zrušiť'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Vymazať'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await widget.history.deleteAll();
+    if (!mounted) return;
+    setState(() => _count = widget.history.countAll());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return FutureBuilder<int>(
+      future: _count,
+      builder: (context, snapshot) {
+        final count = snapshot.data;
+        return Row(
+          children: [
+            Expanded(
+              child: Text(
+                count == null
+                    ? 'Počítam merania…'
+                    : 'Uložených meraní: $count (najviac '
+                          '${MeasurementRepository.retention.inDays} dní dozadu)',
+                style: theme.textTheme.bodyMedium,
+              ),
+            ),
+            TextButton(
+              onPressed: count == null || count == 0 ? null : _deleteAll,
+              child: const Text('Vymazať'),
+            ),
+          ],
+        );
+      },
     );
   }
 }

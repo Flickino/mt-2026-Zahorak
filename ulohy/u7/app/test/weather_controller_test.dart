@@ -20,25 +20,25 @@ const trnava = City(
 
 /// Minimálna odpoveď Open-Meteo pre jedno mesto.
 Map<String, dynamic> forecastJson(double temperature) => {
-      'utc_offset_seconds': 3600,
-      'current': {
-        'time': '2026-12-01T13:00',
-        'temperature_2m': temperature,
-        'weather_code': 2,
-        'is_day': 1,
-      },
-      'hourly': {
-        'time': ['2026-12-01T13:00', '2026-12-01T14:00'],
-        'temperature_2m': [temperature, null],
-        'weather_code': [2, 3],
-      },
-      'daily': {
-        'time': ['2026-12-01'],
-        'weather_code': [3],
-        'temperature_2m_max': [temperature + 2],
-        'temperature_2m_min': [temperature - 3],
-      },
-    };
+  'utc_offset_seconds': 3600,
+  'current': {
+    'time': '2026-12-01T13:00',
+    'temperature_2m': temperature,
+    'weather_code': 2,
+    'is_day': 1,
+  },
+  'hourly': {
+    'time': ['2026-12-01T13:00', '2026-12-01T14:00'],
+    'temperature_2m': [temperature, null],
+    'weather_code': [2, 3],
+  },
+  'daily': {
+    'time': ['2026-12-01'],
+    'weather_code': [3],
+    'temperature_2m_max': [temperature + 2],
+    'temperature_2m_min': [temperature - 3],
+  },
+};
 
 class MemoryWeatherCache implements WeatherCache {
   final Map<int, CachedForecast> data = {};

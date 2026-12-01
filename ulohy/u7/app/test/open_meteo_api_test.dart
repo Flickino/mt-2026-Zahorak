@@ -18,7 +18,9 @@ void main() {
 
     expect(
       api.fetchForecastJson([city]),
-      throwsA(isA<ApiException>().having((e) => e.isNetwork, 'isNetwork', true)),
+      throwsA(
+        isA<ApiException>().having((e) => e.isNetwork, 'isNetwork', true),
+      ),
     );
   });
 
@@ -32,7 +34,12 @@ void main() {
     );
     final result = await api.fetchForecastJson([
       city,
-      const City(id: 2, name: 'Bratislava', latitude: 48.1486, longitude: 17.1077),
+      const City(
+        id: 2,
+        name: 'Bratislava',
+        latitude: 48.1486,
+        longitude: 17.1077,
+      ),
     ]);
 
     expect(result, hasLength(2));
@@ -41,7 +48,9 @@ void main() {
 
   test('vyhľadávanie bez výsledkov vráti prázdny zoznam', () async {
     final api = OpenMeteoApi(
-      client: MockClient((_) async => http.Response('{"generationtime_ms":0.1}', 200)),
+      client: MockClient(
+        (_) async => http.Response('{"generationtime_ms":0.1}', 200),
+      ),
     );
     expect(await api.searchCities('xyzxyz'), isEmpty);
   });

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../api/open_meteo_api.dart';
 import '../data/city_repository.dart';
+import '../data/measurement_repository.dart';
 import '../data/weather_cache.dart';
 import '../model/city.dart';
 import '../model/weather.dart';
@@ -19,11 +20,8 @@ class CityWeather {
 
   const CityWeather(this.weather, this.fetchedAt, this.json);
 
-  factory CityWeather.fromCache(CachedForecast cached) => CityWeather(
-        Weather.fromJson(cached.json),
-        cached.fetchedAt,
-        cached.json,
-      );
+  factory CityWeather.fromCache(CachedForecast cached) =>
+      CityWeather(Weather.fromJson(cached.json), cached.fetchedAt, cached.json);
 }
 
 /// Stav hlavnej časti appky: moje mestá, ich počasie a automatická obnova.
@@ -38,12 +36,18 @@ class WeatherController extends ChangeNotifier {
     required this.api,
     required CityRepository cities,
     required this._cache,
+    this.history,
     Connectivity? connectivity,
     this._refreshInterval = const Duration(minutes: 15),
-  })  : _repository = cities,
-        _connectivity = connectivity ?? Connectivity();
+  }) : _repository = cities,
+       _connectivity = connectivity ?? Connectivity();
 
   final OpenMeteoApi api;
+
+  /// Vlastná história meraní (časť 5) – každá úspešná obnova do nej zapíše
+  /// aktuálnu teplotu. V testoch môže chýbať.
+  final MeasurementRepository? history;
+
   final CityRepository _repository;
   final WeatherCache _cache;
   final Connectivity _connectivity;
@@ -121,8 +125,9 @@ class WeatherController extends ChangeNotifier {
     notifyListeners();
 
     _noConnection = _isNone(await _connectivity.checkConnectivity());
-    _connectivitySub =
-        _connectivity.onConnectivityChanged.listen(_onConnectivityChanged);
+    _connectivitySub = _connectivity.onConnectivityChanged.listen(
+      _onConnectivityChanged,
+    );
 
     await _refreshIfStale();
   }
@@ -258,8 +263,9 @@ class WeatherController extends ChangeNotifier {
     _weather[city.id] = data;
     try {
       await _cache.write(city.id, CachedForecast(json, fetchedAt));
+      await history?.record(city.id, data.weather.current);
     } catch (_) {
-      // Zlyhaný zápis do cache nesmie pokaziť zobrazenie čerstvých dát.
+      // Zlyhaný zápis nesmie pokaziť zobrazenie čerstvých dát.
     }
   }
 

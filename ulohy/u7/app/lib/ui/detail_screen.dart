@@ -7,6 +7,7 @@ import '../model/weather_code.dart';
 import '../state/settings_controller.dart';
 import '../state/weather_controller.dart';
 import '../util/format.dart';
+import 'widgets/history_section.dart';
 import 'widgets/status_bar.dart';
 
 /// Detail mesta: aktuálne počasie, hodinová a 7-dňová predpoveď.
@@ -44,11 +45,13 @@ class DetailScreen extends StatelessWidget {
                             Center(
                               child: controller.isRefreshing
                                   ? const CircularProgressIndicator()
-                                  : const Text('Počasie zatiaľ nie je načítané.'),
+                                  : const Text(
+                                      'Počasie zatiaľ nie je načítané.',
+                                    ),
                             ),
                           ],
                         )
-                      : _buildContent(context, data.weather),
+                      : _buildContent(context, data),
                 ),
               ),
             ],
@@ -58,8 +61,10 @@ class DetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildContent(BuildContext context, Weather weather) {
+  Widget _buildContent(BuildContext context, CityWeather data) {
     final theme = Theme.of(context);
+    final weather = data.weather;
+    final history = controller.history;
     final unit = settings.unit;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -81,6 +86,17 @@ class DetailScreen extends StatelessWidget {
           today: weather.cityNow,
           unit: unit,
         ),
+        if (history != null) ...[
+          const SizedBox(height: 24),
+          Text('Moja história', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          HistorySection(
+            repository: history,
+            cityId: city.id,
+            unit: unit,
+            updatedAt: data.fetchedAt,
+          ),
+        ],
       ],
     );
   }
@@ -137,17 +153,22 @@ class _CurrentCard extends StatelessWidget {
                 if (current.apparentTemperature != null)
                   _Stat(
                     icon: Icons.thermostat,
-                    text: 'Pocitovo '
+                    text:
+                        'Pocitovo '
                         '${formatTemperature(current.apparentTemperature!, unit)}',
                   ),
                 if (today != null)
                   _Stat(
                     icon: Icons.swap_vert,
-                    text: '${formatTemperature(today.max, unit)} / '
+                    text:
+                        '${formatTemperature(today.max, unit)} / '
                         '${formatTemperature(today.min, unit)}',
                   ),
                 if (current.humidity != null)
-                  _Stat(icon: Icons.water_drop_outlined, text: '${current.humidity} %'),
+                  _Stat(
+                    icon: Icons.water_drop_outlined,
+                    text: '${current.humidity} %',
+                  ),
                 if (current.windSpeed != null)
                   _Stat(
                     icon: Icons.air,
@@ -206,15 +227,23 @@ class _HourlyStrip extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                Text(index == 0 ? 'Teraz' : '${hour.time.hour}:00',
-                    style: theme.textTheme.labelMedium),
-                Icon(weatherIcon(hour.weatherCode, isDay: hour.isDay), size: 24),
-                Text(formatTemperature(hour.temperature, unit),
-                    style: theme.textTheme.titleSmall),
+                Text(
+                  index == 0 ? 'Teraz' : '${hour.time.hour}:00',
+                  style: theme.textTheme.labelMedium,
+                ),
+                Icon(
+                  weatherIcon(hour.weatherCode, isDay: hour.isDay),
+                  size: 24,
+                ),
+                Text(
+                  formatTemperature(hour.temperature, unit),
+                  style: theme.textTheme.titleSmall,
+                ),
                 Text(
                   rain != null && rain > 0 ? '$rain %' : '',
-                  style: theme.textTheme.labelSmall
-                      ?.copyWith(color: theme.colorScheme.primary),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.primary,
+                  ),
                 ),
               ],
             ),
@@ -226,7 +255,11 @@ class _HourlyStrip extends StatelessWidget {
 }
 
 class _DailyList extends StatelessWidget {
-  const _DailyList({required this.days, required this.today, required this.unit});
+  const _DailyList({
+    required this.days,
+    required this.today,
+    required this.unit,
+  });
 
   final List<DailyForecast> days;
   final DateTime today;

@@ -32,7 +32,9 @@ class StatusBar extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    controller.isOffline ? Icons.cloud_off : Icons.error_outline,
+                    controller.isOffline
+                        ? Icons.cloud_off
+                        : Icons.error_outline,
                     size: 20,
                   ),
                   const SizedBox(width: 12),
@@ -40,14 +42,16 @@ class StatusBar extends StatelessWidget {
                     child: Text(
                       controller.isOffline
                           ? (updated != null
-                              ? 'Offline – zobrazujem uložené dáta'
-                              : 'Bez pripojenia – počasie sa načíta, keď '
-                                  'bude sieť')
+                                ? 'Offline – zobrazujem uložené dáta'
+                                : 'Bez pripojenia – počasie sa načíta, keď '
+                                      'bude sieť')
                           : error!,
                     ),
                   ),
                   TextButton(
-                    onPressed: controller.isRefreshing ? null : controller.refresh,
+                    onPressed: controller.isRefreshing
+                        ? null
+                        : controller.refresh,
                     child: const Text('Znova'),
                   ),
                 ],
@@ -72,9 +76,8 @@ class StatusBar extends StatelessWidget {
                       controller.isRefreshing
                           ? 'Aktualizujem…'
                           : 'Aktualizované ${formatAge(updated!)}',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: scheme.onSurfaceVariant),
                     ),
                   ),
                 ),

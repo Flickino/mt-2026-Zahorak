@@ -8,7 +8,7 @@ import '../model/temperature_unit.dart';
 /// na ktoré netreba dotazy ani databázu.
 class SettingsStore {
   SettingsStore({SharedPreferencesAsync? prefs})
-      : _prefs = prefs ?? SharedPreferencesAsync();
+    : _prefs = prefs ?? SharedPreferencesAsync();
 
   final SharedPreferencesAsync _prefs;
 

@@ -1,5 +1,6 @@
 import 'weather_cache_file.dart'
-    if (dart.library.js_interop) 'weather_cache_web.dart' as platform;
+    if (dart.library.js_interop) 'weather_cache_web.dart'
+    as platform;
 
 /// Posledná úspešná odpoveď servera pre jedno mesto.
 class CachedForecast {
@@ -11,14 +12,14 @@ class CachedForecast {
   const CachedForecast(this.json, this.fetchedAt);
 
   Map<String, dynamic> toJson() => {
-        'fetched_at': fetchedAt.toIso8601String(),
-        'forecast': json,
-      };
+    'fetched_at': fetchedAt.toIso8601String(),
+    'forecast': json,
+  };
 
   static CachedForecast fromJson(Map<String, dynamic> json) => CachedForecast(
-        json['forecast'] as Map<String, dynamic>,
-        DateTime.parse(json['fetched_at'] as String),
-      );
+    json['forecast'] as Map<String, dynamic>,
+    DateTime.parse(json['fetched_at'] as String),
+  );
 }
 
 /// Cache počasia – vďaka nej appka bez siete (tunel, lietadlo) hneď ukáže

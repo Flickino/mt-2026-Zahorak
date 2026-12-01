@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'api/open_meteo_api.dart';
 import 'data/app_database.dart';
+import 'data/measurement_repository.dart';
 import 'data/settings_store.dart';
 import 'data/sqlite_city_repository.dart';
 import 'data/weather_cache.dart';
@@ -23,6 +24,7 @@ Future<void> main() async {
     api: OpenMeteoApi(),
     cities: SqliteCityRepository(database),
     cache: WeatherCache(),
+    history: MeasurementRepository(database),
     refreshInterval: settings.value.refreshInterval,
   );
   settings.addListener(

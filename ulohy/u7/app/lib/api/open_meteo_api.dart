@@ -21,8 +21,10 @@ class ApiException implements Exception {
 
 /// Jediná trieda, ktorá komunikuje so serverom Open-Meteo (bez API kľúča).
 class OpenMeteoApi {
-  OpenMeteoApi({http.Client? client, this.timeout = const Duration(seconds: 10)})
-      : _client = client ?? http.Client();
+  OpenMeteoApi({
+    http.Client? client,
+    this.timeout = const Duration(seconds: 10),
+  }) : _client = client ?? http.Client();
 
   final http.Client _client;
 
@@ -54,15 +56,19 @@ class OpenMeteoApi {
   ///
   /// Vracia surový JSON každého mesta, aby sa dal uložiť do cache a neskôr
   /// rozparsovať tým istým kódom ako čerstvá odpoveď.
-  Future<List<Map<String, dynamic>>> fetchForecastJson(List<City> cities) async {
+  Future<List<Map<String, dynamic>>> fetchForecastJson(
+    List<City> cities,
+  ) async {
     if (cities.isEmpty) return const [];
     final uri = Uri.https(_forecastHost, '/v1/forecast', {
       'latitude': cities.map((c) => c.latitude.toStringAsFixed(4)).join(','),
       'longitude': cities.map((c) => c.longitude.toStringAsFixed(4)).join(','),
-      'current': 'temperature_2m,apparent_temperature,relative_humidity_2m,'
+      'current':
+          'temperature_2m,apparent_temperature,relative_humidity_2m,'
           'weather_code,wind_speed_10m,is_day',
       'hourly': 'temperature_2m,weather_code,precipitation_probability,is_day',
-      'daily': 'weather_code,temperature_2m_max,temperature_2m_min,'
+      'daily':
+          'weather_code,temperature_2m_max,temperature_2m_min,'
           'precipitation_probability_max',
       'timezone': 'auto',
       'forecast_days': '7',

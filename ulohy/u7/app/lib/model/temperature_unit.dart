@@ -9,7 +9,7 @@ enum TemperatureUnit {
   const TemperatureUnit(this.symbol);
 
   double fromCelsius(double celsius) => switch (this) {
-        TemperatureUnit.celsius => celsius,
-        TemperatureUnit.fahrenheit => celsius * 9 / 5 + 32,
-      };
+    TemperatureUnit.celsius => celsius,
+    TemperatureUnit.fahrenheit => celsius * 9 / 5 + 32,
+  };
 }

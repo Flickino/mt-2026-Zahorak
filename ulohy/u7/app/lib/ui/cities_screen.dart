@@ -92,7 +92,10 @@ class CitiesScreen extends StatelessWidget {
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => SettingsScreen(settings: settings),
+                  builder: (_) => SettingsScreen(
+                    settings: settings,
+                    history: controller.history,
+                  ),
                 ),
               ),
             ),
@@ -193,7 +196,9 @@ class _CityTile extends StatelessWidget {
                         child: loading
                             ? const SizedBox.square(
                                 dimension: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
                             : Icon(
                                 Icons.cloud_off,
@@ -219,8 +224,8 @@ class _CityTile extends StatelessWidget {
                       weather != null
                           ? weatherDescription(weather.current.weatherCode)
                           : loading
-                              ? city.subtitle
-                              : 'Počasie zatiaľ nie je k dispozícii',
+                          ? city.subtitle
+                          : 'Počasie zatiaľ nie je k dispozícii',
                       style: theme.textTheme.bodySmall,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -292,9 +297,16 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.location_city, size: 64, color: theme.colorScheme.primary),
+            Icon(
+              Icons.location_city,
+              size: 64,
+              color: theme.colorScheme.primary,
+            ),
             const SizedBox(height: 16),
-            Text('Zatiaľ nemáš žiadne mesto', style: theme.textTheme.titleLarge),
+            Text(
+              'Zatiaľ nemáš žiadne mesto',
+              style: theme.textTheme.titleLarge,
+            ),
             const SizedBox(height: 8),
             const Text(
               'Vyhľadaj a pridaj si mestá, ktorých počasie chceš sledovať.',
