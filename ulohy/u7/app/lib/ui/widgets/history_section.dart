@@ -115,14 +115,14 @@ class _HistorySectionState extends State<HistorySection> {
                 HistoryChart(measurements: items, unit: unit),
                 const SizedBox(height: 12),
                 Text(
-                  '${items.length} meraní za posledných 7 dní',
+                  '${formatMeasurementCount(items.length)} za posledných 7 dní',
                   style: theme.textTheme.bodyMedium,
                 ),
                 Text(
-                  'Najnižšia ${formatTemperatureWithUnit(coldest.temperature, unit)}'
+                  'Najnižšia ${formatTemperaturePrecise(coldest.temperature, unit)}'
                   ' (${coldest.time.day}. ${coldest.time.month}. '
                   '${formatClock(coldest.time)}), '
-                  'najvyššia ${formatTemperatureWithUnit(warmest.temperature, unit)}'
+                  'najvyššia ${formatTemperaturePrecise(warmest.temperature, unit)}'
                   ' (${warmest.time.day}. ${warmest.time.month}. '
                   '${formatClock(warmest.time)})',
                   style: theme.textTheme.bodySmall,

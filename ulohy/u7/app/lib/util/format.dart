@@ -8,6 +8,18 @@ String formatTemperature(double celsius, TemperatureUnit unit) =>
 String formatTemperatureWithUnit(double celsius, TemperatureUnit unit) =>
     '${unit.fromCelsius(celsius).round()} ${unit.symbol}';
 
+/// `-1,2 °C` – s desatinou, pre vlastné merania (rozdiely bývajú malé).
+String formatTemperaturePrecise(double celsius, TemperatureUnit unit) =>
+    '${unit.fromCelsius(celsius).toStringAsFixed(1).replaceAll('.', ',')} '
+    '${unit.symbol}';
+
+/// „1 meranie“, „3 merania“, „5 meraní“.
+String formatMeasurementCount(int count) => switch (count) {
+  1 => '1 meranie',
+  2 || 3 || 4 => '$count merania',
+  _ => '$count meraní',
+};
+
 /// „práve teraz“, „pred 5 min“, „pred 3 h“, inak dátum a čas.
 String formatAge(DateTime time, {DateTime? now}) {
   final age = (now ?? DateTime.now()).difference(time);
