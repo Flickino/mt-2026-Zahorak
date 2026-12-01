@@ -59,6 +59,27 @@ Ručná obnova časovač resetuje a dve obnovy naraz sa nespustia.
 | `state/settings_controller.dart` | aktuálne nastavenia + uloženie |
 | `ui/` | obrazovky (zoznam, hľadanie, detail, nastavenia) a widgety |
 
+## Screenshoty (`screenshots/`)
+
+Na Macu nebol nainštalovaný iOS Simulator ani Android emulátor, preto sú screenshoty z webovej
+verzie tej istej appky v rozmere mobilu (375 × 812). Offline stav je nasimulovaný zablokovaním
+požiadaviek na `open-meteo.com` v prehliadači – appka ide tou istou cestou ako pri výpadku siete.
+
+| Súbor | Čo ukazuje |
+|---|---|
+| `cast1-01-prazdny-zoznam.jpg` | prvé spustenie – žiadne mesto, výzva na pridanie |
+| `cast1-02-vyhladanie-mesta.jpg` | vyhľadanie „Trnava“ cez geocoding |
+| `cast1-03-moje-mesta.jpg` | moje mestá s počasím |
+| `cast1-04-detail-mesta.jpg` | detail – aktuálne počasie, hodiny, dni |
+| `cast2-01-nastavenia.jpg` | °F, obnova 30 min s poznámkou o 15 min, tmavá téma, počet meraní |
+| `cast2-02-po-restarte-fahrenheit-tmava-tema.jpg` | po reštarte: nastavenia aj poradie miest (Tokio presunuté na 2. miesto) ostali, počasie z cache bez novej požiadavky |
+| `cast3-01-odstranenie-potiahnutim.jpg` | odstránenie mesta potiahnutím doľava |
+| `cast4-01-offline-ulozene-data.jpg` | bez siete – uložené dáta + pás *Offline* |
+| `cast4-02-offline-detail.jpg` | detail offline (Tokio – hodiny podľa miestneho času mesta) |
+| `cast5-01-moja-historia.jpg` | vlastná história meraní – graf, počet, min/max |
+
+Videá (reštart po zmene nastavení a miest, režim lietadlo) treba natočiť na telefóne.
+
 ## Testy
 
 `flutter test` – 11 testov: štart v tuneli s cache, bez siete sa nejde na server a po návrate
