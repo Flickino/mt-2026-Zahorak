@@ -3,19 +3,24 @@ import 'package:flutter/material.dart';
 import '../model/city.dart';
 import '../model/temperature_unit.dart';
 import '../model/weather_code.dart';
+import '../state/settings_controller.dart';
 import '../state/weather_controller.dart';
 import '../util/format.dart';
 import 'detail_screen.dart';
 import 'search_screen.dart';
+import 'settings_screen.dart';
 import 'widgets/status_bar.dart';
 
 /// Hlavná obrazovka – moje mestá s počasím.
 class CitiesScreen extends StatelessWidget {
-  const CitiesScreen({super.key, required this.controller});
+  const CitiesScreen({
+    super.key,
+    required this.controller,
+    required this.settings,
+  });
 
   final WeatherController controller;
-
-  static const _unit = TemperatureUnit.celsius;
+  final SettingsController settings;
 
   Future<void> _addCity(BuildContext context) async {
     final city = await Navigator.push<City>(
@@ -57,7 +62,11 @@ class CitiesScreen extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => DetailScreen(controller: controller, city: city),
+        builder: (_) => DetailScreen(
+          controller: controller,
+          settings: settings,
+          city: city,
+        ),
       ),
     );
   }
@@ -65,7 +74,7 @@ class CitiesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: controller,
+      listenable: Listenable.merge([controller, settings]),
       builder: (context, _) => Scaffold(
         appBar: AppBar(
           title: const Text('Počasie'),
@@ -76,6 +85,16 @@ class CitiesScreen extends StatelessWidget {
               onPressed: controller.isRefreshing || controller.cities.isEmpty
                   ? null
                   : controller.refresh,
+            ),
+            IconButton(
+              tooltip: 'Nastavenia',
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => SettingsScreen(settings: settings),
+                ),
+              ),
             ),
           ],
         ),
@@ -123,7 +142,7 @@ class CitiesScreen extends StatelessWidget {
             child: _CityTile(
               city: city,
               data: controller.weatherFor(city.id),
-              unit: _unit,
+              unit: settings.unit,
               index: index,
               onTap: () => _openDetail(context, city),
             ),

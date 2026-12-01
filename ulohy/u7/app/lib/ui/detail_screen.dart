@@ -4,23 +4,28 @@ import '../model/city.dart';
 import '../model/temperature_unit.dart';
 import '../model/weather.dart';
 import '../model/weather_code.dart';
+import '../state/settings_controller.dart';
 import '../state/weather_controller.dart';
 import '../util/format.dart';
 import 'widgets/status_bar.dart';
 
 /// Detail mesta: aktuálne počasie, hodinová a 7-dňová predpoveď.
 class DetailScreen extends StatelessWidget {
-  const DetailScreen({super.key, required this.controller, required this.city});
+  const DetailScreen({
+    super.key,
+    required this.controller,
+    required this.settings,
+    required this.city,
+  });
 
   final WeatherController controller;
+  final SettingsController settings;
   final City city;
-
-  static const _unit = TemperatureUnit.celsius;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: controller,
+      listenable: Listenable.merge([controller, settings]),
       builder: (context, _) {
         final data = controller.weatherFor(city.id);
         return Scaffold(
@@ -55,6 +60,7 @@ class DetailScreen extends StatelessWidget {
 
   Widget _buildContent(BuildContext context, Weather weather) {
     final theme = Theme.of(context);
+    final unit = settings.unit;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
@@ -62,18 +68,18 @@ class DetailScreen extends StatelessWidget {
         if (city.subtitle.isNotEmpty)
           Text(city.subtitle, style: theme.textTheme.bodyMedium),
         const SizedBox(height: 8),
-        _CurrentCard(weather: weather, unit: _unit),
+        _CurrentCard(weather: weather, unit: unit),
         const SizedBox(height: 24),
         Text('Nasledujúce hodiny', style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
-        _HourlyStrip(hours: weather.upcomingHours(24), unit: _unit),
+        _HourlyStrip(hours: weather.upcomingHours(24), unit: unit),
         const SizedBox(height: 24),
         Text('Najbližšie dni', style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
         _DailyList(
           days: weather.upcomingDays,
           today: weather.cityNow,
-          unit: _unit,
+          unit: unit,
         ),
       ],
     );

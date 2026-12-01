@@ -37,7 +37,7 @@ class WeatherController extends ChangeNotifier {
   String? _error;
   bool _offline = false;
 
-  final Duration _refreshInterval;
+  Duration _refreshInterval;
   Timer? _timer;
   AppLifecycleListener? _lifecycle;
   bool _visible = true;
@@ -56,6 +56,14 @@ class WeatherController extends ChangeNotifier {
   bool get isOffline => _offline;
 
   Duration get refreshInterval => _refreshInterval;
+
+  /// Nový interval platí hneď: ak sú dáta podľa neho už staré, obnovia sa
+  /// okamžite, inak sa časovač nastaví na zvyšok intervalu.
+  set refreshInterval(Duration value) {
+    if (value == _refreshInterval) return;
+    _refreshInterval = value;
+    if (_visible && !_loading) _onShow();
+  }
 
   /// Čas najstarších zobrazených dát – to je „aktualizované pred…“.
   DateTime? get lastUpdated {
