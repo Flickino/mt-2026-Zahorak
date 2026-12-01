@@ -142,6 +142,7 @@ class CitiesScreen extends StatelessWidget {
             child: _CityTile(
               city: city,
               data: controller.weatherFor(city.id),
+              loading: controller.isLoadingCity(city.id),
               unit: settings.unit,
               index: index,
               onTap: () => _openDetail(context, city),
@@ -157,6 +158,7 @@ class _CityTile extends StatelessWidget {
   const _CityTile({
     required this.city,
     required this.data,
+    required this.loading,
     required this.unit,
     required this.index,
     required this.onTap,
@@ -164,6 +166,7 @@ class _CityTile extends StatelessWidget {
 
   final City city;
   final CityWeather? data;
+  final bool loading;
   final TemperatureUnit unit;
   final int index;
   final VoidCallback onTap;
@@ -186,11 +189,16 @@ class _CityTile extends StatelessWidget {
               SizedBox(
                 width: 40,
                 child: weather == null
-                    ? const Center(
-                        child: SizedBox.square(
-                          dimension: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
+                    ? Center(
+                        child: loading
+                            ? const SizedBox.square(
+                                dimension: 20,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : Icon(
+                                Icons.cloud_off,
+                                color: theme.colorScheme.outline,
+                              ),
                       )
                     : Icon(
                         weatherIcon(
@@ -208,9 +216,11 @@ class _CityTile extends StatelessWidget {
                   children: [
                     Text(city.name, style: theme.textTheme.titleMedium),
                     Text(
-                      weather == null
-                          ? city.subtitle
-                          : weatherDescription(weather.current.weatherCode),
+                      weather != null
+                          ? weatherDescription(weather.current.weatherCode)
+                          : loading
+                              ? city.subtitle
+                              : 'Počasie zatiaľ nie je k dispozícii',
                       style: theme.textTheme.bodySmall,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

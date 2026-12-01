@@ -4,6 +4,7 @@ import 'api/open_meteo_api.dart';
 import 'data/app_database.dart';
 import 'data/settings_store.dart';
 import 'data/sqlite_city_repository.dart';
+import 'data/weather_cache.dart';
 import 'state/settings_controller.dart';
 import 'state/weather_controller.dart';
 import 'ui/cities_screen.dart';
@@ -21,6 +22,7 @@ Future<void> main() async {
   final weather = WeatherController(
     api: OpenMeteoApi(),
     cities: SqliteCityRepository(database),
+    cache: WeatherCache(),
     refreshInterval: settings.value.refreshInterval,
   );
   settings.addListener(
