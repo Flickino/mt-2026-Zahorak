@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'api/open_meteo_api.dart';
-import 'data/city_repository.dart';
+import 'data/app_database.dart';
 import 'data/settings_store.dart';
+import 'data/sqlite_city_repository.dart';
 import 'state/settings_controller.dart';
 import 'state/weather_controller.dart';
 import 'ui/cities_screen.dart';
@@ -15,9 +16,11 @@ Future<void> main() async {
   final store = SettingsStore();
   final settings = SettingsController(store, await store.load());
 
+  final database = await AppDatabase.open();
+
   final weather = WeatherController(
     api: OpenMeteoApi(),
-    cities: InMemoryCityRepository(),
+    cities: SqliteCityRepository(database),
     refreshInterval: settings.value.refreshInterval,
   );
   settings.addListener(

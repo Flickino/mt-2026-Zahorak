@@ -17,7 +17,8 @@ abstract interface class CityRepository {
   Future<void> saveOrder(List<int> cityIds);
 }
 
-/// Mestá iba v pamäti – po reštarte appky zmiznú.
+/// Mestá iba v pamäti – po reštarte appky zmiznú. Appka ich používala
+/// v časti 1, teraz slúžia v testoch namiesto databázy.
 class InMemoryCityRepository implements CityRepository {
   final List<City> _cities = [];
 
