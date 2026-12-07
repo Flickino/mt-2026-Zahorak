@@ -1,0 +1,10 @@
+# História promptov – projekt STC
+
+Iba moje prompty. Nástroj: **Claude Code**, model **Claude Opus 5.5**.
+
+## 7. 12. 2026
+
+1. fetchni všetko z template a zisti mi čo je treba do zajtra na tento predmet
+2. no to je fuk začnime robiť tu appku
+3. dobre dam ti tldr appka by mala používať google knižnicu na rozpoznavenie posture a bude na kliky, teda si nastaviš 10 klikov napriklad a bude ti ich kontrolovať aj formu a hovoriť ti skrz TTS čo robíš zle. Ide to urobiť, až potom pojdeme robiť
+4. Android *(odpoveď na otázku, na akom telefóne budem appku skúšať)*
