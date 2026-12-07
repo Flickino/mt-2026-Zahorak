@@ -1,11 +1,11 @@
 {
-    "name": "stc",
-    "short_name": "stc",
+    "name": "STC – Smart Training Coach",
+    "short_name": "STC Coach",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "STC – tréner klikov s kontrolou formy",
+    "description": "Smart Training Coach – počíta kliky kamerou a hlasom opravuje formu",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

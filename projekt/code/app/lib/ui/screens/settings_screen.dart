@@ -82,7 +82,7 @@ class SettingsScreen extends StatelessWidget {
               const Divider(height: 32),
               ListTile(
                 leading: const Icon(Icons.info_outline),
-                title: const Text('STC – tréner klikov'),
+                title: const Text('STC – Smart Training Coach'),
                 subtitle: Text(
                   'Hlas: ${AppConfig.ttsLanguage} · simulácia '
                   '${AppConfig.simulation ? 'zapnutá' : 'vypnutá'}',

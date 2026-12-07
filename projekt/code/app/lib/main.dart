@@ -36,7 +36,7 @@ class StcApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'STC – tréner klikov',
+      title: 'STC – Smart Training Coach',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.deepOrange),
       darkTheme: ThemeData(

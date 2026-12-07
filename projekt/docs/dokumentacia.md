@@ -1,6 +1,6 @@
-# STC – tréner klikov
+# STC – Smart Training Coach
 
-**Platforma:** Android (Flutter) · **Stav:** kontrolný bod *Aplikácia* (8. 12. 2026)
+**Názov:** STC – Smart Training Coach (na ploche telefónu *STC Coach*) · **Platforma:** Android (Flutter) · **Stav:** kontrolný bod *Aplikácia* (8. 12. 2026)
 
 > Polož telefón na zem, zacvič si kliky a STC ich spočíta za teba. Kamera sleduje tvoje telo,
 > tréner nahlas počíta a hneď povie, keď prepadávaš v bokoch alebo nejdeš dosť nízko.
