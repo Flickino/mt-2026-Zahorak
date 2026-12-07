@@ -44,6 +44,7 @@ class WorkoutSession extends ChangeNotifier {
   PoseMetrics? _lastMetrics;
   bool _bodyVisible = true;
   bool _inPosition = true;
+  PositionProblem? _positionProblem;
   int _outOfPositionFrames = 0;
   DateTime? _lastPositionCue;
   int _missingFrames = 0;
@@ -66,8 +67,11 @@ class WorkoutSession extends ChangeNotifier {
   /// Kamera vidí celé telo (ramená až členky).
   bool get bodyVisible => _bodyVisible;
 
-  /// Cvičenec je v polohe kliku (telo vodorovne).
+  /// Cvičenec je v polohe kliku (telo vodorovne, nohy vystreté).
   bool get inPosition => _inPosition;
+
+  /// Prečo nie je v polohe kliku (posledná snímka mimo polohy).
+  PositionProblem? get positionProblem => _positionProblem;
   bool get isSimulating => _simulation != null;
   Duration get elapsed => _clock().difference(_startedAt);
   double get progress => (count / targetReps).clamp(0, 1);
@@ -79,6 +83,7 @@ class WorkoutSession extends ChangeNotifier {
     _missingFrames = 0;
     _bodyVisible = true;
     if (!metrics.inPushUpPosition) {
+      _positionProblem = metrics.positionProblem;
       _onOutOfPosition();
       notifyListeners();
       return;

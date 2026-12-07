@@ -87,7 +87,7 @@ Uhol v lakti (rameno – lakeť – zápästie): **hore ≥ 155°** → pod 140�
 | Prepadnuté boky / zadok hore | odklon bokov od priamky rameno – členok > 20° aspoň 4 snímky za sebou |
 | Málo dole | návrat hore bez toho, aby uhol v lakti klesol pod 95° (klik sa nezapočíta) |
 | Nevystreté ruky | po spodku sa zdvihne nad 125°, ale znova klesne bez vystretia |
-| Mimo polohy kliku | priamka rameno – členok je sklonená viac ako 45° od vodorovnej (stojí, sedí) **alebo** uhol v kolene je pod 150° (kľačí) – nič sa nepočíta, tréner povie *Zaujmi polohu kliku* |
+| Mimo polohy kliku | priamka rameno – členok je sklonená viac ako 45° od vodorovnej (stojí, sedí) **alebo** uhol v kolene je pod 135° (kľačí) – nič sa nepočíta, tréner povie *Zaujmi polohu kliku* |
 | Telo mimo záberu | niektorý z bodov má istotu < 0,5 dlhšie ako ~1 s – *Nevidím ťa celého* |
 
 Znamienko odklonu bokov sa určuje voči zápästiu (je na zemi), nie voči osi obrazu – výsledok
@@ -97,6 +97,11 @@ nezávisí od natočenia telefónu ani od zrkadlenia prednej kamery.
 prepadnuté boky – detektor dopočítal členky mimo záberu. Preto pribudla kontrola polohy kliku
 podľa sklonu tela. Ďalší test ukázal, že **na kolenách** s predkloneným trupom a pohybom rúk
 sa kliky stále počítali – sklon tela nestačil, pribudla kontrola vystretých nôh (uhol v kolene).
+Tretí test (skutočné kliky) ukázal, že **na výšku sa telo do záberu nezmestí** – chodidlá boli
+mimo obrazu, detektor zle odhadol koleno (44° pri vystretých nohách) a appka nepočítala.
+Riešenie: tréning má rozloženie na šírku (kamera cez celú výšku displeja), appka hovorí konkrétny
+dôvod (*telo nie je vodorovne* / *nohy vidím pokrčené*) a prah kolena je 135° s rezervou pre
+nepresnosť detektora.
 Prahy uhlov treba ešte doladiť na skutočných klikoch; na obrazovke je preto vidieť aktuálny uhol
 v lakti a odklon bokov.
 

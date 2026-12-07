@@ -90,25 +90,34 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     }
   }
 
+  /// Kamera si drží stav (spustená kamera) aj pri otočení telefónu, keď sa
+  /// presunie do iného rozloženia.
+  final _cameraKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
+    final landscape =
+        MediaQuery.orientationOf(context) == Orientation.landscape;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmEnd();
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Tréning')),
+        // Na šírku je každý pixel výšky pre kameru – lišta sa skryje,
+        // späť sa dá systémovým gestom alebo tlačidlom „Ukončiť“.
+        appBar: landscape ? null : AppBar(title: const Text('Tréning')),
         body: ListenableBuilder(
           listenable: _session,
-          builder: (context, _) => ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              if (PoseSource.isSupported)
-                CameraView(session: _session)
-              else
-                _CameraArea(session: _session),
-              const SizedBox(height: 16),
+          builder: (context, _) {
+            final camera = PoseSource.isSupported
+                ? CameraView(
+                    key: _cameraKey,
+                    session: _session,
+                    landscape: landscape,
+                  )
+                : _CameraArea(session: _session);
+            final details = [
               LinearProgressIndicator(
                 value: _session.progress,
                 minHeight: 8,
@@ -119,7 +128,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Čas ${formatDuration(_session.elapsed)}'),
-                  Text('Cieľ ${widget.targetReps}'),
+                  Text('${_session.count} / ${widget.targetReps}'),
                 ],
               ),
               const SizedBox(height: 16),
@@ -134,8 +143,35 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                 icon: const Icon(Icons.stop),
                 label: const Text('Ukončiť tréning'),
               ),
-            ],
-          ),
+            ];
+
+            if (!landscape) {
+              return ListView(
+                padding: const EdgeInsets.all(16),
+                children: [camera, const SizedBox(height: 16), ...details],
+              );
+            }
+            // Na šírku: kamera vľavo cez celú výšku, ostatné vpravo.
+            return SafeArea(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Center(child: camera),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 320,
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(8, 16, 16, 16),
+                      children: details,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );

@@ -2,6 +2,15 @@ import 'dart:math' as math;
 
 import 'pose_frame.dart';
 
+/// Prečo poloha nie je klik.
+enum PositionProblem {
+  /// Telo nie je vodorovne – stojí alebo sedí.
+  notHorizontal,
+
+  /// Nohy sú pokrčené – kľačí, alebo detektor nevidí nohy (mimo záberu).
+  kneesBent,
+}
+
 /// Čísla, z ktorých sa počítajú kliky a kontroluje forma.
 class PoseMetrics {
   /// Uhol v lakti (rameno – lakeť – zápästie) v stupňoch.
@@ -12,9 +21,11 @@ class PoseMetrics {
   /// Kladné = boky prepadnuté (pod priamkou), záporné = zadok hore.
   final double hipDeviation;
 
-  /// Telo je približne vodorovne (poloha kliku). Keď cvičenec stojí alebo
-  /// sedí pred kamerou, nič sa nepočíta ani nehlási.
-  final bool inPushUpPosition;
+  /// `null` = cvičenec je v polohe kliku. Inak dôvod, prečo nie – vtedy sa
+  /// nič nepočíta ani nehlási.
+  final PositionProblem? positionProblem;
+
+  bool get inPushUpPosition => positionProblem == null;
 
   /// Uhol v kolene (bok – koleno – členok). Pri kliku sú nohy vystreté.
   final double? kneeAngle;
@@ -22,7 +33,7 @@ class PoseMetrics {
   const PoseMetrics({
     required this.elbowAngle,
     required this.hipDeviation,
-    this.inPushUpPosition = true,
+    this.positionProblem,
     this.kneeAngle,
   });
 }
@@ -32,7 +43,7 @@ class PoseAnalyzer {
   const PoseAnalyzer({
     this.minLikelihood = 0.5,
     this.maxBodyTilt = 45,
-    this.minKneeAngle = 150,
+    this.minKneeAngle = 135,
   });
 
   /// Body s nižšou istotou sa neberú – telo nie je celé v zábere.
@@ -44,7 +55,8 @@ class PoseAnalyzer {
   final double maxBodyTilt;
 
   /// Najmenší uhol v kolene, pri ktorom sú nohy „vystreté“. Na kolenách je
-  /// okolo 90° – bez tejto kontroly by sa počítal aj pohyb rúk v kľaku.
+  /// 70–110° – bez tejto kontroly by sa počítal aj pohyb rúk v kľaku.
+  /// Rezerva pod 180° je pre nepresnosť detektora pri nohách na kraji záberu.
   final double minKneeAngle;
 
   /// Vráti `null`, ak telo nie je dostatočne vidieť.
@@ -65,8 +77,11 @@ class PoseAnalyzer {
     return PoseMetrics(
       elbowAngle: angleAt(shoulder, elbow, wrist),
       hipDeviation: hipDeviation(shoulder, hip, ankle, floor: wrist),
-      inPushUpPosition:
-          bodyTilt(shoulder, ankle) <= maxBodyTilt && kneeAngle >= minKneeAngle,
+      positionProblem: bodyTilt(shoulder, ankle) > maxBodyTilt
+          ? PositionProblem.notHorizontal
+          : kneeAngle < minKneeAngle
+          ? PositionProblem.kneesBent
+          : null,
       kneeAngle: kneeAngle,
     );
   }

@@ -16,3 +16,5 @@ Iba moje prompty. Nástroj: **Claude Code**, model **Claude Opus 5.5**.
 10. je tam aj prompt history k tej appke? a prečo si nepyta kamera povolenie a etc? či to ešte nie je done?
 11. dobre to pushni to čo mame, ale priprav mi aj s tym zapojením a zapisuj zas prompty a etc, len nech pootom je menej roboty
 12. si si isty? však som na kolenach a taham ruky k sebe a ide to
+13. Skúsim *(skúška skutočných klikov)*
+14. lepšie? btw ked dam mobil na širku kamera je too big alebo ako to povedať a nevidno cely nahlad

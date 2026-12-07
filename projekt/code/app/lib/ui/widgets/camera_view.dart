@@ -27,10 +27,14 @@ class CameraView extends StatefulWidget {
   const CameraView({
     super.key,
     required this.session,
+    this.landscape = false,
     this.permission = const CameraPermission(),
   });
 
   final WorkoutSession session;
+
+  /// Telefón na šírku – náhľad 4 : 3 cez celú výšku obrazovky.
+  final bool landscape;
   final CameraPermission permission;
 
   @override
@@ -132,7 +136,7 @@ class _CameraViewState extends State<CameraView> {
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
-      aspectRatio: 3 / 4,
+      aspectRatio: widget.landscape ? 4 / 3 : 3 / 4,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
         child: ColoredBox(
@@ -233,13 +237,16 @@ class _RunningCamera extends StatelessWidget {
                     ),
                   ),
                 if (session.bodyVisible && !session.inPosition)
-                  const Positioned(
+                  Positioned(
                     left: 12,
                     right: 12,
                     bottom: 12,
-                    child: _Chip(
-                      'Zaujmi polohu kliku – telo vodorovne, nohy vystreté',
-                    ),
+                    child: _Chip(switch (session.positionProblem) {
+                      PositionProblem.kneesBent =>
+                        'Nohy vidím pokrčené – vystri ich, alebo polož telefón '
+                            'ďalej, aby boli celé v zábere',
+                      _ => 'Zaujmi polohu kliku – telo vodorovne, telefón na šírku bokom',
+                    }),
                   ),
                 if (!session.bodyVisible)
                   const Positioned(
@@ -296,25 +303,27 @@ class _PermissionMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(
-            Icons.no_photography_outlined,
-            color: Colors.white70,
-            size: 48,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            text,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white),
-          ),
-          const SizedBox(height: 16),
-          FilledButton(onPressed: onPressed, child: Text(buttonLabel)),
-        ],
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.no_photography_outlined,
+              color: Colors.white70,
+              size: 48,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: onPressed, child: Text(buttonLabel)),
+          ],
+        ),
       ),
     );
   }

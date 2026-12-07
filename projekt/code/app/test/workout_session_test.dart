@@ -105,7 +105,7 @@ void main() {
         PoseMetrics(
           elbowAngle: m.elbowAngle,
           hipDeviation: m.hipDeviation,
-          inPushUpPosition: false,
+          positionProblem: PositionProblem.notHorizontal,
         ),
     ];
 
