@@ -143,9 +143,13 @@ Z telefónu Nothing (Android 17), 7. 12. 2026. Prvý riadok – kliky zo simulá
 
 **S kamerou (na šírku, skutočné kliky):**
 
-| Počítanie | Prepadnuté boky | Málo dole (nezapočíta sa) |
-|---|---|---|
-| ![](screenshots/06-kamera-pocitanie.jpg) | ![](screenshots/07-kamera-prepadnute-boky.jpg) | ![](screenshots/08-kamera-malo-dole.jpg) |
+| Hore | Dole (lakeť 71°) |
+|---|---|
+| ![](screenshots/06-kamera-pocitanie.jpg) | ![](screenshots/13-kamera-dole.jpg) |
+
+| Prepadnuté boky | Málo dole (nezapočíta sa) |
+|---|---|
+| ![](screenshots/07-kamera-prepadnute-boky.jpg) | ![](screenshots/08-kamera-malo-dole.jpg) |
 
 | Mimo polohy kliku | Telo mimo záberu |
 |---|---|

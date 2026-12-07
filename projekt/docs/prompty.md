@@ -23,3 +23,5 @@ Iba moje prompty. Nástroj: **Claude Code**, model **Claude Opus 5.5**.
 17. Skúsim *(kliky na šírku)*
 18. hotovo
 19. možeš a kde su xD rad si ich pozriem *(súhlas so screenshotmi zo záznamu)*
+20. Ešte nie *(push)*
+21. nejaky screenshot kde som dole?
