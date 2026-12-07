@@ -103,6 +103,11 @@ Riešenie: tréning má rozloženie na šírku (kamera cez celú výšku displej
 dôvod (*telo nie je vodorovne* / *nohy vidím pokrčené*) a prah kolena je 135° s rezervou pre
 nepresnosť detektora. Náhľad ukazuje **celý záber kamery bez orezania**, aby cvičenec hneď videl,
 keď mu chodidlá vypadnú z obrazu.
+
+**Štvrtý test (na šírku, 7. 12.):** počítanie funguje – tréning s cieľom 10 sa dopočítal do konca,
+klik s prepadnutými bokmi sa započítal aj s upozornením, plytké kliky sa nezapočítali a appka
+hlásila *Málo dole*. Pri rovnom tele sa raz objavil odklon bokov −24° (*zadok hore*) – prah 20° je
+blízko šumu detektora, sleduje sa.
 Prahy uhlov treba ešte doladiť na skutočných klikoch; na obrazovke je preto vidieť aktuálny uhol
 v lakti a odklon bokov.
 

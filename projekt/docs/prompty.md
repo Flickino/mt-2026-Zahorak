@@ -20,3 +20,5 @@ Iba moje prompty. Nástroj: **Claude Code**, model **Claude Opus 5.5**.
 14. lepšie? btw ked dam mobil na širku kamera je too big alebo ako to povedať a nevidno cely nahlad
 15. Povolené *(ladenie cez USB)*
 16. ja som zamzal historiu
+17. Skúsim *(kliky na šírku)*
+18. hotovo
