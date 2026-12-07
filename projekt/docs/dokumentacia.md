@@ -24,7 +24,7 @@ cvičia sami bez trénera a chcú, aby im niekto počítal a opravoval ich.
 | Funkcia zariadenia | Na čo | Stav |
 |---|---|---|
 | Kamera (prúd snímok, predná kamera) | sledovanie cvičenca, náhľad s kostrou tela | **hotové** |
-| Strojové učenie v zariadení – ML Kit Pose Detection | 33 bodov tela zo snímky, offline, nič sa neposiela na server | **hotové** |
+| Strojové učenie v zariadení – ML Kit Pose Detection | 33 bodov tela zo snímky priamo v telefóne; obraz ani body tela sa neposielajú (knižnica ML Kit odosiela Googlu len anonymné štatistiky použitia) | **hotové** |
 | Oprávnenie kamery | pýta sa pri štarte tréningu; odmietnutie aj trvalé odmietnutie ošetrené | **hotové** |
 | Text-to-speech | hlasový tréner | **hotové** |
 | Displej nezhasne počas tréningu (wakelock) | kamera sníma celý čas | **hotové** |
@@ -101,7 +101,8 @@ Tretí test (skutočné kliky) ukázal, že **na výšku sa telo do záberu nezm
 mimo obrazu, detektor zle odhadol koleno (44° pri vystretých nohách) a appka nepočítala.
 Riešenie: tréning má rozloženie na šírku (kamera cez celú výšku displeja), appka hovorí konkrétny
 dôvod (*telo nie je vodorovne* / *nohy vidím pokrčené*) a prah kolena je 135° s rezervou pre
-nepresnosť detektora.
+nepresnosť detektora. Náhľad ukazuje **celý záber kamery bez orezania**, aby cvičenec hneď videl,
+keď mu chodidlá vypadnú z obrazu.
 Prahy uhlov treba ešte doladiť na skutočných klikoch; na obrazovke je preto vidieť aktuálny uhol
 v lakti a odklon bokov.
 

@@ -197,8 +197,10 @@ class _RunningCamera extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
+        // Celý záber bez orezania – cvičenec vidí presne to, čo detektor,
+        // a hneď pozná, keď mu chodidlá alebo hlava vypadnú z obrazu.
         FittedBox(
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
           clipBehavior: Clip.hardEdge,
           child: SizedBox(
             width: 300,
