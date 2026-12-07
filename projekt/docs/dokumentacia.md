@@ -23,9 +23,11 @@ cvičia sami bez trénera a chcú, aby im niekto počítal a opravoval ich.
 
 | Funkcia zariadenia | Na čo | Stav |
 |---|---|---|
-| Kamera (prúd snímok) | sledovanie cvičenca | pripravuje sa (finál) |
-| Strojové učenie v zariadení – ML Kit Pose Detection | 33 bodov tela zo snímky, offline, nič sa neposiela na server | pripravuje sa (finál) |
+| Kamera (prúd snímok, predná kamera) | sledovanie cvičenca, náhľad s kostrou tela | **hotové** |
+| Strojové učenie v zariadení – ML Kit Pose Detection | 33 bodov tela zo snímky, offline, nič sa neposiela na server | **hotové** |
+| Oprávnenie kamery | pýta sa pri štarte tréningu; odmietnutie aj trvalé odmietnutie ošetrené | **hotové** |
 | Text-to-speech | hlasový tréner | **hotové** |
+| Displej nezhasne počas tréningu (wakelock) | kamera sníma celý čas | **hotové** |
 | Lokálna databáza SQLite | história tréningov | **hotové** |
 
 Projekt je **bez backendu** – dáta sú v telefóne, rozpoznávanie beží v telefóne.
@@ -49,15 +51,30 @@ flowchart LR
 |---|---|
 | Rozpoznanie a logika klikov (čistý Dart, bez kamery – testovateľné) | `pose/pose_frame.dart`, `pose/pose_analyzer.dart`, `pose/rep_counter.dart` |
 | Stav tréningu | `state/workout_session.dart`, `state/settings_controller.dart` |
-| Služby zariadenia | `services/voice_coach.dart` (TTS); kamera + ML Kit pribudnú |
+| Kamera a ML Kit | `pose/pose_source.dart` (rozhranie), `pose/pose_source_mlkit.dart` (Android), `pose/pose_source_stub.dart` (web), `ui/widgets/camera_view.dart`, `ui/widgets/skeleton_painter.dart` |
+| Služby zariadenia | `services/voice_coach.dart` (TTS), `services/camera_permission.dart` |
 | Dáta | `data/app_database.dart`, `data/workout_repository.dart`, `data/settings_store.dart` |
 | UI | `ui/app_shell.dart`, `ui/screens/*` |
 | Konfigurácia | `config/app_config.dart` ← `.env` cez `--dart-define-from-file` |
 
 **Prečo takto:** logika počítania pracuje s `PoseFrame` / `PoseMetrics`, nie priamo s typmi
-ML Kit. Adaptér z ML Kit sa pripojí neskôr a celá logika sa medzitým dá testovať
-na syntetických dátach (testy v `test/`). Simulácia v appke posiela do počítadla tie isté
-metriky, aké vzniknú z kamery.
+ML Kit. Typy ML Kit sa prevádzajú len v `pose_source_mlkit.dart`, takže celá logika sa dá
+testovať na syntetických dátach (testy v `test/`). Simulácia v appke posiela do počítadla tie
+isté metriky, aké vzniknú z kamery. Webový náhľad ML Kit nemá (podmienený import), funguje
+v ňom simulácia.
+
+### Kamera a oprávnenie
+
+1. Pri štarte tréningu sa appka opýta na kameru (systémový dialóg). Na obrazovke je vysvetlené,
+   že obraz sa nikam neposiela.
+2. **Odmietnutie** → text s vysvetlením a tlačidlo *Povoliť kameru* (opýta sa znova).
+3. **Trvalé odmietnutie** → tlačidlo *Otvoriť nastavenia*; po návrate do appky sa povolenie
+   skontroluje a kamera sa spustí sama.
+4. Pri odchode z appky sa kamera uvoľní, po návrate znova spustí. Simulácia funguje vo všetkých
+   stavoch.
+
+Snímky z prednej kamery (NV21) idú do ML Kit v režime *stream*; kým sa jedna spracúva, ďalšie sa
+zahadzujú. Rotácia snímky sa počíta zo senzora kamery a natočenia telefónu.
 
 ### Ako sa počíta klik
 
@@ -70,8 +87,18 @@ Uhol v lakti (rameno – lakeť – zápästie): **hore ≥ 155°** → pod 140�
 | Prepadnuté boky / zadok hore | odklon bokov od priamky rameno – členok > 20° aspoň 4 snímky za sebou |
 | Málo dole | návrat hore bez toho, aby uhol v lakti klesol pod 95° (klik sa nezapočíta) |
 | Nevystreté ruky | po spodku sa zdvihne nad 125°, ale znova klesne bez vystretia |
+| Mimo polohy kliku | priamka rameno – členok je sklonená viac ako 45° od vodorovnej (stojí, sedí) **alebo** uhol v kolene je pod 150° (kľačí) – nič sa nepočíta, tréner povie *Zaujmi polohu kliku* |
+| Telo mimo záberu | niektorý z bodov má istotu < 0,5 dlhšie ako ~1 s – *Nevidím ťa celého* |
 
-Prahy sa doladia na skutočných klikoch pri pripájaní kamery.
+Znamienko odklonu bokov sa určuje voči zápästiu (je na zemi), nie voči osi obrazu – výsledok
+nezávisí od natočenia telefónu ani od zrkadlenia prednej kamery.
+
+**Prvý test na telefóne (7. 12.):** pri státí pred kamerou appka započítala „klik“ a hlásila
+prepadnuté boky – detektor dopočítal členky mimo záberu. Preto pribudla kontrola polohy kliku
+podľa sklonu tela. Ďalší test ukázal, že **na kolenách** s predkloneným trupom a pohybom rúk
+sa kliky stále počítali – sklon tela nestačil, pribudla kontrola vystretých nôh (uhol v kolene).
+Prahy uhlov treba ešte doladiť na skutočných klikoch; na obrazovke je preto vidieť aktuálny uhol
+v lakti a odklon bokov.
 
 ## Obrazovky a tok
 
@@ -97,7 +124,7 @@ Návrh obrazoviek z U2 zatiaľ nie je v repozitári – doplní sa odkaz a zmeny
 
 ## Screenshoty
 
-Z telefónu Nothing (Android 17), 7. 12. 2026 – kliky sú zatiaľ zo simulácie.
+Z telefónu Nothing (Android 17), 7. 12. 2026 – kliky na týchto screenshotoch sú zo simulácie.
 
 | Domov | Nový tréning | Tréning – chyba formy | Výsledok | História po reštarte |
 |---|---|---|---|---|
@@ -105,19 +132,22 @@ Z telefónu Nothing (Android 17), 7. 12. 2026 – kliky sú zatiaľ zo simuláci
 
 ## Technológie
 
-Flutter 3.47 / Dart 3.13, Material 3. Balíky: `sqflite` (+ `sqflite_common_ffi_web` pre náhľad
-v prehliadači), `shared_preferences`, `flutter_tts`. Pribudnú `camera`,
-`google_mlkit_pose_detection`, `permission_handler`. Spustenie: [`code/app/LAUNCH.md`](../code/app/LAUNCH.md).
+Flutter 3.47 / Dart 3.13, Material 3. Balíky: `camera`, `google_mlkit_pose_detection`,
+`permission_handler`, `flutter_tts`, `wakelock_plus`, `sqflite` (+ `sqflite_common_ffi_web` pre
+náhľad v prehliadači), `shared_preferences`. Android: `compileSdk 37` (vyžaduje
+`permission_handler`), `minSdk 24`. Spustenie: [`code/app/LAUNCH.md`](../code/app/LAUNCH.md).
 
 ## Stav ku kontrolnému bodu 8. 12.
 
 - ✅ Flutter projekt, 8 obrazoviek s navigáciou (dolná lišta + toky)
 - ✅ logika počítania klikov a kontroly formy + simulácia
 - ✅ hlasový tréner (TTS), história v SQLite, nastavenia
-- ✅ 18 automatizovaných testov (`flutter test`)
+- ✅ kamera + ML Kit Pose Detection, kostra tela cez obraz, oprávnenie kamery (aj odmietnutie),
+  kontrola polohy kliku – overené na telefóne
+- ✅ 21 automatizovaných testov (`flutter test`)
 - ✅ overené na telefóne (Android 17): tok tréningu, hlas (Google TTS), uloženie a história po reštarte
-- ⏳ do finálu: kamera + ML Kit, oprávnenie kamery (aj odmietnutie), kostra tela cez obraz,
-  doladenie prahov, CI (GitHub Actions)
+- ⏳ do finálu: doladenie prahov na skutočných klikoch, CI (GitHub Actions), screenshoty
+  z tréningu s kamerou, zhodnotenie práce s LLM
 
 ## Použitie LLM nástrojov
 

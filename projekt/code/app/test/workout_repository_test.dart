@@ -11,32 +11,43 @@ void main() {
   late SqliteWorkoutRepository repo;
 
   setUp(() async {
-    db = await AppDatabase.open(factory: databaseFactoryFfi, path: inMemoryDatabasePath);
+    db = await AppDatabase.open(
+      factory: databaseFactoryFfi,
+      path: inMemoryDatabasePath,
+    );
     repo = SqliteWorkoutRepository(db);
   });
 
   tearDown(() => db.close());
 
-  Workout workout(DateTime at, int reps, {Map<FormIssue, int> issues = const {}}) =>
-      Workout(
-        startedAt: at,
-        duration: const Duration(seconds: 75),
-        targetReps: 10,
-        completedReps: reps,
-        issues: issues,
-      );
+  Workout workout(
+    DateTime at,
+    int reps, {
+    Map<FormIssue, int> issues = const {},
+  }) => Workout(
+    startedAt: at,
+    duration: const Duration(seconds: 75),
+    targetReps: 10,
+    completedReps: reps,
+    issues: issues,
+  );
 
   test('tréning sa uloží aj s chybami formy a načíta od najnovšieho', () async {
     await repo.add(workout(DateTime(2026, 12, 1, 18), 8));
-    await repo.add(workout(
-      DateTime(2026, 12, 7, 9),
-      10,
-      issues: {FormIssue.hipsSagging: 2, FormIssue.notDeepEnough: 1},
-    ));
+    await repo.add(
+      workout(
+        DateTime(2026, 12, 7, 9),
+        10,
+        issues: {FormIssue.hipsSagging: 2, FormIssue.notDeepEnough: 1},
+      ),
+    );
 
     final all = await repo.getAll();
     expect(all.map((w) => w.completedReps), [10, 8]);
-    expect(all.first.issues, {FormIssue.hipsSagging: 2, FormIssue.notDeepEnough: 1});
+    expect(all.first.issues, {
+      FormIssue.hipsSagging: 2,
+      FormIssue.notDeepEnough: 1,
+    });
     expect(all.first.duration, const Duration(seconds: 75));
     expect(all.first.goalReached, isTrue);
   });

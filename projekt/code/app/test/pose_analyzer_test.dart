@@ -2,17 +2,27 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stc/pose/pose_analyzer.dart';
 import 'package:stc/pose/pose_frame.dart';
 
+/// Body jednej strany tela; koleno je, ak nie je zadané, v polovici medzi
+/// bokom a členkom (vystreté nohy).
 Map<Joint, Landmark> side({
   required Landmark shoulder,
   required Landmark elbow,
   required Landmark wrist,
   required Landmark hip,
   required Landmark ankle,
+  Landmark? knee,
 }) => {
   Joint.shoulder: shoulder,
   Joint.elbow: elbow,
   Joint.wrist: wrist,
   Joint.hip: hip,
+  Joint.knee:
+      knee ??
+      Landmark(
+        (hip.x + ankle.x) / 2,
+        (hip.y + ankle.y) / 2,
+        likelihood: (hip.likelihood + ankle.likelihood) / 2,
+      ),
   Joint.ankle: ankle,
 };
 
@@ -28,19 +38,42 @@ void main() {
     );
   });
 
-  test('boky pod priamkou rameno–členok = kladný odklon (oba smery)', () {
-    // Os y ide dole: bok s väčším y je nižšie.
+  test('boky k zemi = kladný odklon, nezávisle od otočenia obrazu', () {
+    // Cvičenec leží vodorovne, zem je dole (väčšie y).
     const shoulder = Landmark(0, 100);
     const ankle = Landmark(200, 100);
+    const wrist = Landmark(0, 160);
     expect(
-      hipDeviation(shoulder, const Landmark(100, 120), ankle),
+      hipDeviation(shoulder, const Landmark(100, 120), ankle, floor: wrist),
       greaterThan(0),
     );
-    expect(hipDeviation(shoulder, const Landmark(100, 80), ankle), lessThan(0));
-    // Cvičenec leží opačným smerom – výsledok musí byť rovnaký.
     expect(
-      hipDeviation(ankle, const Landmark(100, 120), shoulder),
+      hipDeviation(shoulder, const Landmark(100, 80), ankle, floor: wrist),
+      lessThan(0),
+    );
+
+    // Ten istý cvičenec na obraze otočenom o 90° (telefón na výšku): zem je
+    // vľavo – výsledok sa nesmie zmeniť.
+    Landmark rot(Landmark p) => Landmark(-p.y, p.x);
+    expect(
+      hipDeviation(
+        rot(shoulder),
+        rot(const Landmark(100, 120)),
+        rot(ankle),
+        floor: rot(wrist),
+      ),
       greaterThan(0),
+    );
+    // Zrkadlový obraz (predná kamera).
+    Landmark mirror(Landmark p) => Landmark(-p.x, p.y);
+    expect(
+      hipDeviation(
+        mirror(shoulder),
+        mirror(const Landmark(100, 80)),
+        mirror(ankle),
+        floor: mirror(wrist),
+      ),
+      lessThan(0),
     );
   });
 
@@ -78,4 +111,48 @@ void main() {
       isNull,
     );
   });
+
+  test('stojaci človek nie je v polohe kliku', () {
+    Map<Joint, Landmark> body(Landmark ankle) => side(
+      shoulder: const Landmark(100, 100),
+      elbow: const Landmark(100, 150),
+      wrist: const Landmark(100, 200),
+      hip: Landmark((100 + ankle.x) / 2, (100 + ankle.y) / 2),
+      ankle: ankle,
+    );
+    const analyzer = PoseAnalyzer();
+    // Stojí: členky pod ramenami.
+    expect(
+      analyzer
+          .analyze(PoseFrame({BodySide.left: body(const Landmark(110, 400))}))!
+          .inPushUpPosition,
+      isFalse,
+    );
+    // Leží: členky vedľa ramien, mierne nižšie.
+    expect(
+      analyzer
+          .analyze(PoseFrame({BodySide.left: body(const Landmark(400, 160))}))!
+          .inPushUpPosition,
+      isTrue,
+    );
+  });
+
+  test(
+    'na kolenách (pokrčené nohy) to nie je klik, aj keď je trup predklonený',
+    () {
+      final kneeling = side(
+        shoulder: const Landmark(100, 100),
+        elbow: const Landmark(100, 150),
+        wrist: const Landmark(100, 200),
+        hip: const Landmark(260, 110),
+        knee: const Landmark(300, 200),
+        ankle: const Landmark(400, 200),
+      );
+      final metrics = const PoseAnalyzer().analyze(
+        PoseFrame({BodySide.left: kneeling}),
+      )!;
+      expect(metrics.kneeAngle, lessThan(150));
+      expect(metrics.inPushUpPosition, isFalse);
+    },
+  );
 }

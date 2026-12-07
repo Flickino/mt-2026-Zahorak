@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "sk.zahorak.stc"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler vyžaduje kompiláciu proti Android 17 (API 37).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

@@ -11,8 +11,8 @@ import '../services/voice_coach.dart';
 /// Stav jedného prebiehajúceho tréningu.
 ///
 /// Snímky ([PoseMetrics]) idú do [RepCounter]; jeho udalosti sa ukážu na
-/// obrazovke a tréner ich povie nahlas. Zdrojom snímok bude kamera
-/// s ML Kit, dovtedy [simulate] – posiela tie isté metriky ako pri
+/// obrazovke a tréner ich povie nahlas. Zdrojom snímok je kamera s ML Kit
+/// (`CameraView`) alebo [simulate] – posiela tie isté metriky ako pri
 /// skutočnom kliku, takže sa skúša tá istá logika.
 class WorkoutSession extends ChangeNotifier {
   WorkoutSession({
@@ -41,12 +41,33 @@ class WorkoutSession extends ChangeNotifier {
   bool _issueInRep = false;
   bool _finished = false;
 
+  PoseMetrics? _lastMetrics;
+  bool _bodyVisible = true;
+  bool _inPosition = true;
+  int _outOfPositionFrames = 0;
+  DateTime? _lastPositionCue;
+  int _missingFrames = 0;
+  DateTime? _lastBodyCue;
+
+  /// Koľko snímok za sebou bez celého tela znamená „nevidím ťa“ (~1 s).
+  static const missingFramesLimit = 15;
+
   int get count => _counter.count;
   Map<FormIssue, int> get issues => _counter.issues;
+
   /// Posledná chyba formy. Zostane na obrazovke, kým cvičenec nespraví
   /// klik bez chyby – inak by pri rýchlom kliku zmizla skôr, než ju uvidí.
   FormIssue? get lastIssue => _lastIssue;
   bool get isFinished => _finished;
+
+  /// Posledné uhly – na obrazovke pomáhajú pri doladení prahov.
+  PoseMetrics? get lastMetrics => _lastMetrics;
+
+  /// Kamera vidí celé telo (ramená až členky).
+  bool get bodyVisible => _bodyVisible;
+
+  /// Cvičenec je v polohe kliku (telo vodorovne).
+  bool get inPosition => _inPosition;
   bool get isSimulating => _simulation != null;
   Duration get elapsed => _clock().difference(_startedAt);
   double get progress => (count / targetReps).clamp(0, 1);
@@ -54,6 +75,16 @@ class WorkoutSession extends ChangeNotifier {
   /// Spracuje jednu snímku z kamery (alebo simulácie).
   void addFrame(PoseMetrics metrics) {
     if (_finished) return;
+    _lastMetrics = metrics;
+    _missingFrames = 0;
+    _bodyVisible = true;
+    if (!metrics.inPushUpPosition) {
+      _onOutOfPosition();
+      notifyListeners();
+      return;
+    }
+    _inPosition = true;
+    _outOfPositionFrames = 0;
     for (final event in _counter.process(metrics)) {
       switch (event) {
         case RepCompleted(:final count):
@@ -70,6 +101,34 @@ class WorkoutSession extends ChangeNotifier {
           _issueInRep = true;
           _coach.sayIssue(issue);
       }
+    }
+    notifyListeners();
+  }
+
+  /// Stojí alebo sedí pred kamerou – nepočítať, po chvíli to povedať.
+  void _onOutOfPosition() {
+    _outOfPositionFrames++;
+    if (_outOfPositionFrames < missingFramesLimit * 2) return;
+    _inPosition = false;
+    final now = _clock();
+    if (_lastPositionCue == null ||
+        now.difference(_lastPositionCue!) > const Duration(seconds: 15)) {
+      _lastPositionCue = now;
+      _coach.say('Zaujmi polohu kliku.');
+    }
+  }
+
+  /// Snímka, na ktorej nie je vidieť celé telo (alebo žiadny človek).
+  void addMissingFrame() {
+    if (_finished) return;
+    _missingFrames++;
+    if (_missingFrames < missingFramesLimit || !_bodyVisible) return;
+    _bodyVisible = false;
+    final now = _clock();
+    if (_lastBodyCue == null ||
+        now.difference(_lastBodyCue!) > const Duration(seconds: 8)) {
+      _lastBodyCue = now;
+      _coach.say('Nevidím ťa celého. Polož telefón ďalej, bokom od seba.');
     }
     notifyListeners();
   }

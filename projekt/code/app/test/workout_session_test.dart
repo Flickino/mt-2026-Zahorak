@@ -14,7 +14,8 @@ class FakeCoach extends VoiceCoach {
   Future<void> sayCount(int count) async => said.add('$count');
 
   @override
-  Future<void> sayIssue(FormIssue issue, {DateTime? now}) async => said.add(issue.cue);
+  Future<void> sayIssue(FormIssue issue, {DateTime? now}) async =>
+      said.add(issue.cue);
 
   @override
   Future<void> say(String text) async => said.add(text);
@@ -26,7 +27,8 @@ class FakeCoach extends VoiceCoach {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  void feed(WorkoutSession s, List<PoseMetrics> frames) => frames.forEach(s.addFrame);
+  void feed(WorkoutSession s, List<PoseMetrics> frames) =>
+      frames.forEach(s.addFrame);
 
   test('simulovaný klik prejde počítadlom a tréner ho povie', () {
     final coach = FakeCoach();
@@ -77,6 +79,42 @@ void main() {
     feed(session, simulatedRep());
     expect(session.count, 2);
     expect(session.lastIssue, isNull);
+    session.dispose();
+  });
+
+  test('keď kamera dlhšie nevidí telo, tréner to raz povie', () {
+    final coach = FakeCoach();
+    final session = WorkoutSession(targetReps: 10, coach: coach);
+
+    for (var i = 0; i < WorkoutSession.missingFramesLimit * 3; i++) {
+      session.addMissingFrame();
+    }
+    expect(session.bodyVisible, isFalse);
+    expect(coach.said.where((t) => t.startsWith('Nevidím')), hasLength(1));
+
+    session.addFrame(const PoseMetrics(elbowAngle: 170, hipDeviation: 0));
+    expect(session.bodyVisible, isTrue);
+    session.dispose();
+  });
+
+  test('mimo polohy kliku sa nič nepočíta ani nehlási', () {
+    final coach = FakeCoach();
+    final session = WorkoutSession(targetReps: 10, coach: coach);
+    final standing = [
+      for (final m in simulatedRep(issue: FormIssue.hipsSagging))
+        PoseMetrics(
+          elbowAngle: m.elbowAngle,
+          hipDeviation: m.hipDeviation,
+          inPushUpPosition: false,
+        ),
+    ];
+
+    feed(session, standing);
+
+    expect(session.count, 0);
+    expect(session.issues, isEmpty);
+    expect(session.inPosition, isFalse);
+    expect(coach.said, ['Zaujmi polohu kliku.']);
     session.dispose();
   });
 }

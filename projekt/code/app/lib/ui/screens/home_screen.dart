@@ -25,7 +25,10 @@ class HomeScreen extends StatelessWidget {
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text('Smart Training Coach', style: theme.textTheme.headlineSmall),
+                Text(
+                  'Smart Training Coach',
+                  style: theme.textTheme.headlineSmall,
+                ),
                 const SizedBox(height: 4),
                 Text(
                   'Kamera sleduje tvoje kliky, počíta ich a hlasom ťa '

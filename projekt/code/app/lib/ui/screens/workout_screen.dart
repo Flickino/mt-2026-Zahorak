@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../config/app_config.dart';
 import '../../models/form_issue.dart';
+import '../../pose/pose_source.dart';
 import '../../state/workout_session.dart';
 import '../app_scope.dart';
 import '../format.dart';
+import '../widgets/camera_view.dart';
 import 'result_screen.dart';
 
 /// Prebiehajúci tréning – kamera, počítadlo a upozornenia na formu.
@@ -30,10 +33,13 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     _session = WorkoutSession(targetReps: widget.targetReps, coach: coach);
     _session.addListener(_onSessionChanged);
     coach.say('Začni, keď budeš pripravený.');
+    // Počas tréningu nesmie zhasnúť displej – kamera by prestala snímať.
+    WakelockPlus.enable().catchError((Object e) => debugPrint('Wakelock: $e'));
   }
 
   @override
   void dispose() {
+    WakelockPlus.disable().catchError((Object e) => debugPrint('Wakelock: $e'));
     _session.removeListener(_onSessionChanged);
     _session.dispose();
     super.dispose();
@@ -98,7 +104,10 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
           builder: (context, _) => ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              _CameraArea(session: _session),
+              if (PoseSource.isSupported)
+                CameraView(session: _session)
+              else
+                _CameraArea(session: _session),
               const SizedBox(height: 16),
               LinearProgressIndicator(
                 value: _session.progress,
@@ -133,8 +142,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
   }
 }
 
-/// Miesto pre obraz z kamery s kostrou tela. Kamera a ML Kit sa pripoja
-/// v ďalšej verzii – zatiaľ veľké počítadlo.
+/// Bez kamery (webový náhľad) – veľké počítadlo, kliky zo simulácie.
 class _CameraArea extends StatelessWidget {
   const _CameraArea({required this.session});
 
@@ -257,8 +265,8 @@ class _SimulationPanel extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Kým nie je pripojená kamera: prehrá pohyb jedného kliku '
-              'cez rovnaké počítadlo a kontrolu formy.',
+              'Na skúšku bez cvičenia: prehrá pohyb jedného kliku '
+              'cez rovnaké počítadlo a kontrolu formy ako kamera.',
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: 12),

@@ -13,3 +13,6 @@ Iba moje prompty. Nástroj: **Claude Code**, model **Claude Opus 5.5**.
 7. Áno, prijmi *(licencie Android SDK)*
 8. Smart Traing Coach je good
 9. vyskusaj na mobile je pripojeny
+10. je tam aj prompt history k tej appke? a prečo si nepyta kamera povolenie a etc? či to ešte nie je done?
+11. dobre to pushni to čo mame, ale priprav mi aj s tym zapojením a zapisuj zas prompty a etc, len nech pootom je menej roboty
+12. si si isty? však som na kolenach a taham ruky k sebe a ide to

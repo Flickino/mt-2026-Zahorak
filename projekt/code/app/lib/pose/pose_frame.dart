@@ -9,7 +9,7 @@ class Landmark {
 }
 
 /// Kĺby, ktoré potrebujeme na kliky – pre jednu stranu tela.
-enum Joint { shoulder, elbow, wrist, hip, ankle }
+enum Joint { shoulder, elbow, wrist, hip, knee, ankle }
 
 enum BodySide { left, right }
 
