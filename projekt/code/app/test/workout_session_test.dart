@@ -66,4 +66,17 @@ void main() {
       session.dispose();
     }
   });
+
+  test('upozornenie ostane po chybnom kliku, zmizne po správnom', () {
+    final session = WorkoutSession(targetReps: 10, coach: FakeCoach());
+
+    feed(session, simulatedRep(issue: FormIssue.hipsSagging));
+    expect(session.count, 1);
+    expect(session.lastIssue, FormIssue.hipsSagging);
+
+    feed(session, simulatedRep());
+    expect(session.count, 2);
+    expect(session.lastIssue, isNull);
+    session.dispose();
+  });
 }

@@ -95,6 +95,14 @@ História ──▶ Detail tréningu (zmazať)          Nastavenia (hlas, predvo
 
 Návrh obrazoviek z U2 zatiaľ nie je v repozitári – doplní sa odkaz a zmeny oproti návrhu.
 
+## Screenshoty
+
+Z telefónu Nothing (Android 17), 7. 12. 2026 – kliky sú zatiaľ zo simulácie.
+
+| Domov | Nový tréning | Tréning – chyba formy | Výsledok | História po reštarte |
+|---|---|---|---|---|
+| ![](screenshots/01-domov.png) | ![](screenshots/02-novy-trening.png) | ![](screenshots/03-trening-chyba-formy.png) | ![](screenshots/04-vysledok.png) | ![](screenshots/05-historia-po-restarte.png) |
+
 ## Technológie
 
 Flutter 3.47 / Dart 3.13, Material 3. Balíky: `sqflite` (+ `sqflite_common_ffi_web` pre náhľad
@@ -106,9 +114,10 @@ v prehliadači), `shared_preferences`, `flutter_tts`. Pribudnú `camera`,
 - ✅ Flutter projekt, 8 obrazoviek s navigáciou (dolná lišta + toky)
 - ✅ logika počítania klikov a kontroly formy + simulácia
 - ✅ hlasový tréner (TTS), história v SQLite, nastavenia
-- ✅ 17 automatizovaných testov (`flutter test`)
+- ✅ 18 automatizovaných testov (`flutter test`)
+- ✅ overené na telefóne (Android 17): tok tréningu, hlas (Google TTS), uloženie a história po reštarte
 - ⏳ do finálu: kamera + ML Kit, oprávnenie kamery (aj odmietnutie), kostra tela cez obraz,
-  doladenie prahov, CI (GitHub Actions), screenshoty
+  doladenie prahov, CI (GitHub Actions)
 
 ## Použitie LLM nástrojov
 

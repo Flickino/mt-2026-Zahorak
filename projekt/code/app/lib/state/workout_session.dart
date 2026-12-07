@@ -38,10 +38,13 @@ class WorkoutSession extends ChangeNotifier {
   Timer? _simulation;
 
   FormIssue? _lastIssue;
+  bool _issueInRep = false;
   bool _finished = false;
 
   int get count => _counter.count;
   Map<FormIssue, int> get issues => _counter.issues;
+  /// Posledná chyba formy. Zostane na obrazovke, kým cvičenec nespraví
+  /// klik bez chyby – inak by pri rýchlom kliku zmizla skôr, než ju uvidí.
   FormIssue? get lastIssue => _lastIssue;
   bool get isFinished => _finished;
   bool get isSimulating => _simulation != null;
@@ -54,7 +57,8 @@ class WorkoutSession extends ChangeNotifier {
     for (final event in _counter.process(metrics)) {
       switch (event) {
         case RepCompleted(:final count):
-          _lastIssue = null;
+          if (!_issueInRep) _lastIssue = null;
+          _issueInRep = false;
           if (count >= targetReps) {
             _coach.say('$count. Hotovo, výborne!');
             _finish();
@@ -63,6 +67,7 @@ class WorkoutSession extends ChangeNotifier {
           }
         case IssueDetected(:final issue):
           _lastIssue = issue;
+          _issueInRep = true;
           _coach.sayIssue(issue);
       }
     }
