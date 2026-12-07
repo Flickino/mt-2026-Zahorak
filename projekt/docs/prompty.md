@@ -22,3 +22,4 @@ Iba moje prompty. Nástroj: **Claude Code**, model **Claude Opus 5.5**.
 16. ja som zamzal historiu
 17. Skúsim *(kliky na šírku)*
 18. hotovo
+19. možeš a kde su xD rad si ich pozriem *(súhlas so screenshotmi zo záznamu)*

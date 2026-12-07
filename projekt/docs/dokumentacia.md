@@ -135,11 +135,27 @@ Návrh obrazoviek z U2 zatiaľ nie je v repozitári – doplní sa odkaz a zmeny
 
 ## Screenshoty
 
-Z telefónu Nothing (Android 17), 7. 12. 2026 – kliky na týchto screenshotoch sú zo simulácie.
+Z telefónu Nothing (Android 17), 7. 12. 2026. Prvý riadok – kliky zo simulácie (pred pripojením kamery).
 
 | Domov | Nový tréning | Tréning – chyba formy | Výsledok | História po reštarte |
 |---|---|---|---|---|
 | ![](screenshots/01-domov.png) | ![](screenshots/02-novy-trening.png) | ![](screenshots/03-trening-chyba-formy.png) | ![](screenshots/04-vysledok.png) | ![](screenshots/05-historia-po-restarte.png) |
+
+**S kamerou (na šírku, skutočné kliky):**
+
+| Počítanie | Prepadnuté boky | Málo dole (nezapočíta sa) |
+|---|---|---|
+| ![](screenshots/06-kamera-pocitanie.jpg) | ![](screenshots/07-kamera-prepadnute-boky.jpg) | ![](screenshots/08-kamera-malo-dole.jpg) |
+
+| Mimo polohy kliku | Telo mimo záberu |
+|---|---|
+| ![](screenshots/09-kamera-mimo-polohy.jpg) | ![](screenshots/10-kamera-nevidim-telo.jpg) |
+
+**Povolenie kamery:**
+
+| Odmietnuté | Trvalo odmietnuté |
+|---|---|
+| ![](screenshots/11-povolenie-odmietnute.jpg) | ![](screenshots/12-povolenie-v-nastaveniach.jpg) |
 
 ## Technológie
 
@@ -157,8 +173,8 @@ náhľad v prehliadači), `shared_preferences`. Android: `compileSdk 37` (vyžad
   kontrola polohy kliku – overené na telefóne
 - ✅ 21 automatizovaných testov (`flutter test`)
 - ✅ overené na telefóne (Android 17): tok tréningu, hlas (Google TTS), uloženie a história po reštarte
-- ⏳ do finálu: doladenie prahov na skutočných klikoch, CI (GitHub Actions), screenshoty
-  z tréningu s kamerou, zhodnotenie práce s LLM
+- ⏳ do finálu: doladenie prahov na skutočných klikoch, CI (GitHub Actions),
+  zhodnotenie práce s LLM
 
 ## Použitie LLM nástrojov
 
