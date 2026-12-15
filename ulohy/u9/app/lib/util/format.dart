@@ -37,3 +37,16 @@ String formatSince(DateTime start, DateTime now) {
 
 String formatCoordinates(double lat, double lon) =>
     '${lat.toStringAsFixed(5)}, ${lon.toStringAsFixed(5)}';
+
+/// Vzdialenosť: `8 m`, `350 m`, `1,2 km`, `2 km`, `14 km`.
+String formatDistance(double meters) {
+  if (meters < 100) return '${meters.round()} m';
+  final tens = (meters / 10).round() * 10;
+  if (tens < 1000) return '$tens m';
+  final km = meters / 1000;
+  if (km >= 9.95) return '${km.round()} km';
+  final text = km.toStringAsFixed(1).replaceAll('.', ',');
+  return text.endsWith(',0')
+      ? '${text.substring(0, text.length - 2)} km'
+      : '$text km';
+}

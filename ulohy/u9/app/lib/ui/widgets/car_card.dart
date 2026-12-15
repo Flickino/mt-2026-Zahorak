@@ -12,6 +12,7 @@ class CarCard extends StatelessWidget {
     required this.busy,
     required this.onPark,
     required this.onEnd,
+    required this.onShowMap,
     this.now = DateTime.now,
   });
 
@@ -19,6 +20,7 @@ class CarCard extends StatelessWidget {
   final bool busy;
   final VoidCallback onPark;
   final VoidCallback onEnd;
+  final VoidCallback onShowMap;
   final DateTime Function() now;
 
   @override
@@ -97,6 +99,14 @@ class CarCard extends StatelessWidget {
       subtitle: Text('presnosť ±${p.accuracy.round()} m'),
     ),
     const SizedBox(height: 12),
+    FilledButton.icon(
+      key: const Key('show-map'),
+      onPressed: busy ? null : onShowMap,
+      icon: const Icon(Icons.map),
+      label: const Text('Nájsť auto na mape'),
+      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+    ),
+    const SizedBox(height: 12),
     Row(
       children: [
         Expanded(
@@ -112,7 +122,7 @@ class CarCard extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: FilledButton.icon(
+          child: FilledButton.tonalIcon(
             key: const Key('park'),
             onPressed: busy ? null : onPark,
             icon: const Icon(Icons.pin_drop),

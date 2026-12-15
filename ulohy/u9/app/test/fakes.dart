@@ -37,6 +37,13 @@ class FakeLocationService implements LocationService {
   /// vráti namiesto neho `denied`.
   bool checkHidesDeniedForever = false;
 
+  /// Priebežná poloha – test do nej pridáva body.
+  StreamController<Position> stream = StreamController<Position>.broadcast();
+
+  /// Koľkokrát niekto začal / prestal odoberať polohu.
+  int listens = 0;
+  int cancels = 0;
+
   int requestCount = 0;
   int appSettingsOpened = 0;
   int locationSettingsOpened = 0;
@@ -68,6 +75,26 @@ class FakeLocationService implements LocationService {
     if (e != null) throw e;
     return position;
   }
+
+  @override
+  Stream<Position> positionStream() {
+    late final StreamController<Position> c;
+    late final StreamSubscription<Position> sub;
+    c = StreamController<Position>(
+      onListen: () {
+        listens++;
+        sub = stream.stream.listen(c.add, onError: c.addError);
+      },
+      onCancel: () {
+        cancels++;
+        return sub.cancel();
+      },
+    );
+    return c.stream;
+  }
+
+  /// Počet práve bežiacich odberov polohy.
+  int get activeListeners => listens - cancels;
 
   @override
   Future<bool> openAppSettings() async {

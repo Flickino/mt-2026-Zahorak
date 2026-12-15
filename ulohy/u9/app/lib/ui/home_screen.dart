@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../state/parking_controller.dart';
+import 'map_screen.dart';
 import '../util/format.dart';
 import 'widgets/car_card.dart';
 import 'widgets/location_widgets.dart';
@@ -10,10 +11,14 @@ class HomeScreen extends StatefulWidget {
     super.key,
     required this.controller,
     this.now = DateTime.now,
+    this.simulated = false,
   });
 
   final ParkingController controller;
   final DateTime Function() now;
+
+  /// Mapa dostáva polohu zo simulovanej trasy.
+  final bool simulated;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -87,6 +92,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
+  void _onShowMap() {
+    final p = _c.parking;
+    if (p == null) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MapScreen(
+          access: _c.access,
+          parking: p,
+          simulated: widget.simulated,
+        ),
+      ),
+    );
+  }
+
   Future<void> _onEnd() async {
     final ok = await showDialog<bool>(
       context: context,
@@ -151,6 +170,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 busy: _c.busy,
                 onPark: _onPark,
                 onEnd: _onEnd,
+                onShowMap: _onShowMap,
                 now: widget.now,
               ),
               const SizedBox(height: 8),

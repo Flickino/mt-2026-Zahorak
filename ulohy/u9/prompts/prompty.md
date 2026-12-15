@@ -20,3 +20,15 @@ Nástroj: Claude Code. Iba moje prompty, v poradí, ako som ich písal.
    Otvorené otázky zatial nerieš uloha je rozdelená na 3 etapy.
 4. Najprv screenshoty
 5. Áno, commitni
+6. Zatiaľ nie
+7. Etapa 2: pridaj mapu s polohou auta a mojej polohy
+
+   * moja poloha sa aktualizuje priebežne a posuvá sa realtime na mape
+   * čiara medzi mnou a autom a vzdialenosť (350m, 1, 2 km)
+   * tlačidla ktore vycentruju: "na mňa", "ukaž obe" - (mapa približené aby bolo vidieť aj mňa aj auto)
+   * keď som bližšie než 20m, výrazný text "Si pri aute"
+   * odber polohy sa pri dochode z obrazovky ukončí!
+
+   Urob screenrecord so simulovanou trasou k autu až po text "Si pri aute"
+   Potom check a opýtať sa na commit.
+8. commit plus puš aj s commitom z prvej etapy

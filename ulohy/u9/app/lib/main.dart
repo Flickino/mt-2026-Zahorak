@@ -1,17 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/parking_store.dart';
 import 'location/location_service.dart';
+import 'location/simulated_location_service.dart';
 import 'state/parking_controller.dart';
 import 'ui/home_screen.dart';
+
+/// `flutter run --dart-define=SIMULACIA=true` – mapa ide po simulovanej trase.
+const simulation = bool.fromEnvironment('SIMULACIA');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
-  final controller = ParkingController(
+  late final ParkingController controller;
+  const real = GeolocatorLocationService();
+  final location = simulation
+      ? SimulatedLocationService(
+          real,
+          target: () {
+            final p = controller.parking;
+            return p == null ? null : LatLng(p.latitude, p.longitude);
+          },
+        )
+      : real;
+  controller = ParkingController(
     store: ParkingStore(prefs),
-    location: const GeolocatorLocationService(),
+    location: location,
   );
   // Nečakáme – kým sa načíta uložené parkovanie, ukáže sa indikátor.
   controller.init();
@@ -36,7 +52,7 @@ class ZaparkovalApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: theme(Brightness.light),
       darkTheme: theme(Brightness.dark),
-      home: HomeScreen(controller: controller),
+      home: HomeScreen(controller: controller, simulated: simulation),
     );
   }
 }

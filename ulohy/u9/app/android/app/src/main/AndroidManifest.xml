@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Poloha auta pri parkovaní (len keď je appka otvorená). -->
+    <!-- Podklad mapy (OpenStreetMap dlaždice). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Poloha auta pri parkovaní a moja poloha na mape (len keď je appka otvorená). -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <application

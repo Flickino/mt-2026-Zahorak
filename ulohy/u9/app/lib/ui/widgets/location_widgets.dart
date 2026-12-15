@@ -97,7 +97,7 @@ class ProblemCard extends StatelessWidget {
       LocationProblem.serviceDisabled => (
         Icons.location_disabled,
         'Poloha v telefóne je vypnutá',
-        'Zapni polohu (GPS), inak nevieme zistiť, kde stojí auto.',
+        'Zapni polohu (GPS) v telefóne, inak nevieme zistiť, kde si.',
         [
           ProblemAction(
             'Zapnúť polohu',
@@ -110,7 +110,7 @@ class ProblemCard extends StatelessWidget {
       LocationProblem.denied => (
         Icons.location_off,
         'Prístup k polohe bol zamietnutý',
-        'Bez polohy nevieme uložiť miesto parkovania. '
+        'Bez prístupu k polohe nevieme, kde si. '
             'Pri ďalšom pokuse sa ťa telefón opýta znova.',
         [retry],
       ),
