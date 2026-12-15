@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../data/trnava_parking.dart';
+import '../routing/walk_graph_source.dart';
 import '../state/parking_controller.dart';
-import 'map_screen.dart';
 import '../util/format.dart';
+import 'map_screen.dart';
 import 'widgets/car_card.dart';
+import 'widgets/city_parking_card.dart';
 import 'widgets/location_widgets.dart';
+import 'widgets/ticket_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -12,7 +18,15 @@ class HomeScreen extends StatefulWidget {
     required this.controller,
     this.now = DateTime.now,
     this.simulated = false,
+    this.graphs,
+    this.city,
   });
+
+  /// Otvorené dáta mesta Trnava (null = nezobrazovať).
+  final TrnavaParking? city;
+
+  /// Mapa chodníkov pre trasu A* (null = len priama čiara).
+  final WalkGraphSource? graphs;
 
   final ParkingController controller;
   final DateTime Function() now;
@@ -80,6 +94,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Future<void> _park() async {
     final hadParking = _c.isParked;
     final ok = await _c.parkHere();
+    final p = _c.parking;
+    if (ok && p != null) {
+      // Kým je signál, stiahneme okolie auta – trasa pôjde aj offline.
+      widget.graphs?.prefetch(LatLng(p.latitude, p.longitude));
+    }
     if (!ok || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -101,6 +120,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           access: _c.access,
           parking: p,
           simulated: widget.simulated,
+          graphs: widget.graphs,
         ),
       ),
     );
@@ -131,6 +151,42 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Parkovanie ukončené.')));
+  }
+
+  Future<void> _onPickUntil() async {
+    final now = widget.now();
+    final current = _c.parking?.paidUntil;
+    final start = current != null && current.isAfter(now)
+        ? current
+        : now.add(const Duration(hours: 1));
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(start),
+      helpText: 'Lístok platí do',
+    );
+    if (picked == null) return;
+    var until = DateTime(
+      now.year,
+      now.month,
+      now.day,
+      picked.hour,
+      picked.minute,
+    );
+    // Čas skôr ako teraz = zajtra (napr. lístok cez polnoc).
+    if (!until.isAfter(now)) until = until.add(const Duration(days: 1));
+    await _c.setTicket(until);
+  }
+
+  Future<void> _onBuyTicket() async {
+    final ok = await launchUrl(
+      TrnavaParking.dataMestaUrl,
+      mode: LaunchMode.externalApplication,
+    );
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('DataMesta sa nepodarilo otvoriť.')),
+      );
+    }
   }
 
   @override
@@ -173,6 +229,30 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 onShowMap: _onShowMap,
                 now: widget.now,
               ),
+              if (_c.parking case final p?) ...[
+                const SizedBox(height: 8),
+                TicketCard(
+                  parking: p,
+                  now: widget.now,
+                  onExtend: _c.extendTicket,
+                  onPickUntil: _onPickUntil,
+                  onClear: _c.clearTicket,
+                  onBuy: _onBuyTicket,
+                  remindersExact: _c.remindersExact,
+                  onAllowExact: _c.allowExactReminders,
+                ),
+                if (widget.city case final city?
+                    when TrnavaParking.isNearTrnava(
+                      LatLng(p.latitude, p.longitude),
+                    )) ...[
+                  const SizedBox(height: 8),
+                  CityParkingCard(
+                    key: ValueKey(p.startedAt),
+                    car: LatLng(p.latitude, p.longitude),
+                    source: city,
+                  ),
+                ],
+              ],
               const SizedBox(height: 8),
               PermissionTile(
                 permission: _c.permission,
