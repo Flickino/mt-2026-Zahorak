@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'data/app_database.dart';
 import 'data/settings_store.dart';
 import 'data/workout_repository.dart';
+import 'services/app_lock_channel.dart';
+import 'services/reminder_notifications.dart';
 import 'services/voice_coach.dart';
+import 'state/daily_goal.dart';
 import 'state/settings_controller.dart';
 import 'ui/app_scope.dart';
 import 'ui/app_shell.dart';
@@ -18,13 +21,23 @@ Future<void> main() async {
   settings.addListener(() => coach.configure(settings.value));
 
   final database = await AppDatabase.open();
+  final workouts = SqliteWorkoutRepository(database);
+  final historyVersion = ValueNotifier(0);
+  final daily = DailyGoalSync(
+    workouts: workouts,
+    settings: settings,
+    historyVersion: historyVersion,
+    reminder: ReminderNotifications(),
+    lock: ChannelAppLock(),
+  )..start();
 
   runApp(
     AppScope(
-      workouts: SqliteWorkoutRepository(database),
+      workouts: workouts,
       settings: settings,
       coach: coach,
-      historyVersion: ValueNotifier(0),
+      historyVersion: historyVersion,
+      daily: daily,
       child: const StcApp(),
     ),
   );

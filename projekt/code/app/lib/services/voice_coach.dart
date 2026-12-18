@@ -18,14 +18,35 @@ class VoiceCoach {
   final Map<FormIssue, DateTime> _lastSaid = {};
   AppSettings _settings = const AppSettings();
 
+  /// Slovenský hlas nie je v telefóne – tréner hovorí predvoleným jazykom.
+  bool languageMissing = false;
+
   Future<void> configure(AppSettings settings) async {
     _settings = settings;
     try {
-      await _tts.setLanguage(AppConfig.ttsLanguage);
-      await _tts.setSpeechRate(settings.speechRate);
+      await _apply();
     } catch (e) {
-      // Zariadenie nemá slovenský hlas – tréner bude hovoriť predvoleným.
       debugPrint('VoiceCoach: nastavenie hlasu zlyhalo: $e');
+    }
+  }
+
+  /// Vráti true, keď engine prijal jazyk trénera.
+  Future<bool> _apply() async {
+    final ok = await _tts.setLanguage(AppConfig.ttsLanguage) == 1;
+    await _tts.setSpeechRate(_settings.speechRate);
+    return ok;
+  }
+
+  /// Engine TTS sa reštartoval (napr. aktualizácia Google TTS) – flutter_tts sa
+  /// znova pripojí s jazykom telefónu, takže jazyk pred rečou vždy overíme a pri
+  /// odmietnutí sa pripojíme k enginu nanovo.
+  Future<void> _ensureLanguage() async {
+    if (languageMissing || await _apply()) return;
+    final engine = await _tts.getDefaultEngine;
+    if (engine is String) await _tts.setEngine(engine);
+    languageMissing = !await _apply();
+    if (languageMissing) {
+      debugPrint('VoiceCoach: hlas ${AppConfig.ttsLanguage} nie je dostupný');
     }
   }
 
@@ -46,6 +67,7 @@ class VoiceCoach {
 
   Future<void> _say(String text) async {
     try {
+      await _ensureLanguage();
       await _tts.speak(text);
     } catch (e) {
       // Hlas je doplnok – keď TTS nie je dostupné, tréning pokračuje.

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../config/app_config.dart';
 import '../../models/app_settings.dart';
 import '../app_scope.dart';
+import '../widgets/daily_goal_settings.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -49,6 +50,8 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const Divider(),
+              const DailyGoalSettings(),
+              const Divider(),
               SwitchListTile(
                 title: const Text('Počítať nahlas'),
                 value: s.countAloud,
@@ -79,6 +82,18 @@ class SettingsScreen extends StatelessWidget {
                   label: const Text('Vyskúšať hlas'),
                 ),
               ),
+              if (scope.coach.languageMissing)
+                ListTile(
+                  leading: Icon(
+                    Icons.record_voice_over,
+                    color: theme.colorScheme.error,
+                  ),
+                  title: const Text('Slovenský hlas nie je v telefóne'),
+                  subtitle: const Text(
+                    'Tréner hovorí jazykom telefónu. Stiahni slovenčinu '
+                    'v nastaveniach prevodu textu na reč.',
+                  ),
+                ),
               const Divider(height: 32),
               ListTile(
                 leading: const Icon(Icons.info_outline),

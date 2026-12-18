@@ -36,6 +36,14 @@ class HomeScreen extends StatelessWidget {
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 24),
+                ListenableBuilder(
+                  listenable: scope.settings,
+                  builder: (context, _) => _TodayCard(
+                    done: stats.repsToday,
+                    goal: scope.settings.value.dailyGoal,
+                  ),
+                ),
+                const SizedBox(height: 12),
                 Row(
                   children: [
                     _StatCard(
@@ -75,6 +83,46 @@ class HomeScreen extends StatelessWidget {
               ],
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+/// Denný cieľ – koľko klikov je dnes odcvičených.
+class _TodayCard extends StatelessWidget {
+  const _TodayCard({required this.done, required this.goal});
+
+  final int done;
+  final int goal;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final met = done >= goal;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Dnes', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Text(
+              '$done / $goal klikov',
+              key: const Key('today-reps'),
+              style: theme.textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(value: (done / goal).clamp(0, 1)),
+            const SizedBox(height: 8),
+            Text(
+              met
+                  ? 'Denný cieľ je splnený.'
+                  : 'Do denného cieľa ti chýba ${goal - done} klikov.',
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
         ),
       ),
     );

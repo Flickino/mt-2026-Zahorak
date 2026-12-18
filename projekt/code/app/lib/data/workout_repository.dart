@@ -8,12 +8,14 @@ class WorkoutStats {
   final int totalReps;
   final int bestReps;
   final int repsThisWeek;
+  final int repsToday;
 
   const WorkoutStats({
     this.totalWorkouts = 0,
     this.totalReps = 0,
     this.bestReps = 0,
     this.repsThisWeek = 0,
+    this.repsToday = 0,
   });
 }
 
@@ -59,10 +61,11 @@ class SqliteWorkoutRepository implements WorkoutRepository {
       SELECT COUNT(*)                         AS workouts,
              COALESCE(SUM(completed_reps), 0) AS total,
              COALESCE(MAX(completed_reps), 0) AS best,
-             COALESCE(SUM(CASE WHEN started_at >= ? THEN completed_reps END), 0) AS week
+             COALESCE(SUM(CASE WHEN started_at >= ? THEN completed_reps END), 0) AS week,
+             COALESCE(SUM(CASE WHEN started_at >= ? THEN completed_reps END), 0) AS today
       FROM $_table
     ''',
-      [weekStart.millisecondsSinceEpoch],
+      [weekStart.millisecondsSinceEpoch, today.millisecondsSinceEpoch],
     );
     final r = rows.first;
     return WorkoutStats(
@@ -70,6 +73,7 @@ class SqliteWorkoutRepository implements WorkoutRepository {
       totalReps: r['total'] as int,
       bestReps: r['best'] as int,
       repsThisWeek: r['week'] as int,
+      repsToday: r['today'] as int,
     );
   }
 }

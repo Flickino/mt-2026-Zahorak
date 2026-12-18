@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter --version)",
+      "Bash(xcrun simctl *)",
+      "Bash(timeout 90 flutter devices)",
+      "Bash(flutter devices *)",
+      "Bash(flutter create *)"
+    ]
+  }
+}

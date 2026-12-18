@@ -1,6 +1,6 @@
 # STC – Smart Training Coach
 
-**Názov:** STC – Smart Training Coach (na ploche telefónu *STC Coach*) · **Platforma:** Android (Flutter) · **Stav:** kontrolný bod *Aplikácia* (8. 12. 2026)
+**Názov:** STC – Smart Training Coach (na ploche telefónu *STC Coach*) · **Platforma:** Android (Flutter) · **Stav:** finál (18. 12. 2026)
 
 > Polož telefón na zem, zacvič si kliky a STC ich spočíta za teba. Kamera sleduje tvoje telo,
 > tréner nahlas počíta a hneď povie, keď prepadávaš v bokoch alebo nejdeš dosť nízko.
@@ -18,6 +18,9 @@ cvičia sami bez trénera a chcú, aby im niekto počítal a opravoval ich.
 3. **Hlasový tréner** – text-to-speech nahlas počíta a hovorí, čo robíš zle.
 4. **Cieľ tréningu** – nastavíš počet klikov (napr. 10), appka skončí, keď ho dosiahneš.
 5. **História a štatistiky** – uložené tréningy s chybami formy, rekord, kliky za týždeň.
+6. **Denný cieľ** – koľko klikov chceš za deň; domov ukazuje, koľko ti ešte chýba.
+7. **Pripomienka tréningu** – notifikácia v nastavený čas, kým denný cieľ nesplníš.
+8. **Zámok aplikácií** – vybrané aplikácie (napr. sociálne siete) sa neotvoria, kým neodcvičíš denný cieľ.
 
 ## Mobilný aspekt
 
@@ -29,6 +32,8 @@ cvičia sami bez trénera a chcú, aby im niekto počítal a opravoval ich.
 | Text-to-speech | hlasový tréner | **hotové** |
 | Displej nezhasne počas tréningu (wakelock) | kamera sníma celý čas | **hotové** |
 | Lokálna databáza SQLite | história tréningov | **hotové** |
+| Lokálne notifikácie (+ oprávnenie notifikácií) | denná pripomienka tréningu, prežije reštart telefónu | **hotové** |
+| Služba prístupnosti (Android) | zámok vybraných aplikácií do splnenia denného cieľa | **hotové** |
 
 Projekt je **bez backendu** – dáta sú v telefóne, rozpoznávanie beží v telefóne.
 
@@ -55,6 +60,7 @@ flowchart LR
 | Služby zariadenia | `services/voice_coach.dart` (TTS), `services/camera_permission.dart` |
 | Dáta | `data/app_database.dart`, `data/workout_repository.dart`, `data/settings_store.dart` |
 | UI | `ui/app_shell.dart`, `ui/screens/*` |
+| Denný cieľ, pripomienky, zámok | `state/daily_goal.dart` (logika, rozhrania), `services/reminder_notifications.dart`, `services/app_lock_channel.dart`, Android `AppLockService.kt` + `MainActivity.kt` (kanál `stc/app_lock`) |
 | Konfigurácia | `config/app_config.dart` ← `.env` cez `--dart-define-from-file` |
 
 **Prečo takto:** logika počítania pracuje s `PoseFrame` / `PoseMetrics`, nie priamo s typmi
@@ -111,13 +117,39 @@ blízko šumu detektora, sleduje sa.
 Prahy uhlov treba ešte doladiť na skutočných klikoch; na obrazovke je preto vidieť aktuálny uhol
 v lakti a odklon bokov.
 
+### Denný cieľ, pripomienky a zámok aplikácií
+
+`DailyGoalSync` sa spustí pri štarte, pri zmene nastavení, po uložení tréningu a pri návrate do
+appky. Zistí dnešné kliky zo SQLite a podľa nich:
+
+- **naplánuje pripomienky** na 7 dní dopredu (každý deň zvlášť, v UTC) – dnešnú len vtedy, keď cieľ
+  ešte nie je splnený. Po splnení cieľa sa dnešná zruší. Oprávnenie notifikácií sa pýta pri zapnutí;
+  pri odmietnutí appka povie, že pripomienka nepríde, a prepínač nechá vypnutý.
+- **pošle stav zámku** do Androidu: zoznam zamknutých aplikácií a deň, keď bol cieľ splnený.
+  Služba prístupnosti `AppLockService` sleduje iba, ktorá aplikácia prišla do popredia (obsah okien
+  nečíta). Ak je zamknutá a dnes ešte nie je splnený cieľ, vráti používateľa na plochu, ukáže
+  notifikáciu a otvorí STC s hláškou *„Aplikácia Instagram je zamknutá – chýba ti ešte N klikov“*
+  a tlačidlom *Začať tréning*. STC sa otvára s oneskorením 400 ms – prvá verzia ho spúšťala hneď
+  a plocha (príkaz *Domov* je asynchrónny) ho na telefóne o 13 ms prekryla.
+  Deň sa porovnáva priamo v službe, takže o polnoci zámok platí znova aj bez otvorenia appky.
+- Služba prístupnosti sa nedá zapnúť z appky – používateľ ju zapína sám v nastaveniach telefónu
+  (appka ho tam pošle a po návrate skontroluje stav). Zámok sa dá kedykoľvek vypnúť v nastaveniach STC.
+
+### Hlasový tréner po reštarte TTS
+
+Pri skúšaní 18. 12. tréner hovoril po anglicky. Príčina: keď Android reštartuje engine Google TTS
+(napr. po jeho aktualizácii), `flutter_tts` sa pripojí nanovo a nastaví jazyk telefónu (en-GB).
+`VoiceCoach` preto pred každou vetou overí jazyk; ak ho engine odmietne, pripojí sa k nemu znova
+a nastaví slovenčinu. Ak slovenský hlas v telefóne chýba, nastavenia to ukážu.
+
 ## Obrazovky a tok
 
 ```
 Domov ──Začať tréning──▶ Nový tréning ──Štart──▶ Tréning ──koniec──▶ Výsledok ──Uložiť──▶ Domov
                               │                                                   
                               └─▶ Ako postaviť telefón                            
-História ──▶ Detail tréningu (zmazať)          Nastavenia (hlas, predvolený počet)
+História ──▶ Detail tréningu (zmazať)          Nastavenia ──▶ Zamknuté aplikácie
+Zamknutá aplikácia ──(služba zámku)──▶ STC: hláška ──Začať tréning──▶ Nový tréning
 ```
 
 | Obrazovka | Čo robí |
@@ -129,9 +161,20 @@ História ──▶ Detail tréningu (zmazať)          Nastavenia (hlas, predvo
 | Výsledok | kliky, čas, chyby formy – uložiť / zahodiť |
 | História | zoznam tréningov (načítavanie, chyba, prázdny stav) |
 | Detail tréningu | súhrn a zmazanie |
-| Nastavenia | predvolený počet, hlas, rýchlosť reči, test hlasu |
+| Nastavenia | predvolený počet, denný cieľ, pripomienka a jej čas, zámok aplikácií, hlas, rýchlosť reči, test hlasu |
+| Zamknuté aplikácie | výber aplikácií do zámku (načítavanie, chyba, prázdny zoznam) |
 
-Návrh obrazoviek z U2 zatiaľ nie je v repozitári – doplní sa odkaz a zmeny oproti návrhu.
+### Návrh obrazoviek (U2)
+
+Úlohu U2 (návrh v nástroji na návrh UI) som neodovzdal, takže návrh, s ktorým by sa dali obrazovky
+porovnať, v repozitári nie je. Obrazovky vznikli priamo v kóde podľa **Material Design 3**
+(štandardné prvky Flutteru: `NavigationBar`, `Card`, `FilledButton`, `ListTile`, dialógy). Odchýlky
+od pôvodnej predstavy, ktoré vznikli pri testoch na telefóne:
+
+- **Tréning je na šírku** – na výšku sa celé telo pri klikoch do záberu nezmestí.
+- **Náhľad kamery bez orezania** – cvičenec vidí, keď mu chodidlá vypadnú zo záberu.
+- **Na obrazovke tréningu je aktuálny uhol v lakti a odklon bokov** – pomáha pri ladení prahov.
+- Pribudla obrazovka **Ako postaviť telefón**.
 
 ## Screenshoty
 
@@ -155,6 +198,10 @@ Z telefónu Nothing (Android 17), 7. 12. 2026. Prvý riadok – kliky zo simulá
 |---|---|
 | ![](screenshots/09-kamera-mimo-polohy.jpg) | ![](screenshots/10-kamera-nevidim-telo.jpg) |
 
+**Zámok aplikácií** (po otvorení Instagramu, denný cieľ nesplnený):
+
+![](screenshots/14-zamok-aplikacie.jpg)
+
 **Povolenie kamery:**
 
 | Odmietnuté | Trvalo odmietnuté |
@@ -164,21 +211,50 @@ Z telefónu Nothing (Android 17), 7. 12. 2026. Prvý riadok – kliky zo simulá
 ## Technológie
 
 Flutter 3.47 / Dart 3.13, Material 3. Balíky: `camera`, `google_mlkit_pose_detection`,
-`permission_handler`, `flutter_tts`, `wakelock_plus`, `sqflite` (+ `sqflite_common_ffi_web` pre
+`permission_handler`, `flutter_tts`, `wakelock_plus`, `flutter_local_notifications`, `timezone`, `sqflite` (+ `sqflite_common_ffi_web` pre
 náhľad v prehliadači), `shared_preferences`. Android: `compileSdk 37` (vyžaduje
 `permission_handler`), `minSdk 24`. Spustenie: [`code/app/LAUNCH.md`](../code/app/LAUNCH.md).
 
-## Stav ku kontrolnému bodu 8. 12.
+## Testy a CI
 
-- ✅ Flutter projekt, 8 obrazoviek s navigáciou (dolná lišta + toky)
-- ✅ logika počítania klikov a kontroly formy + simulácia
-- ✅ hlasový tréner (TTS), história v SQLite, nastavenia
-- ✅ kamera + ML Kit Pose Detection, kostra tela cez obraz, oprávnenie kamery (aj odmietnutie),
-  kontrola polohy kliku – overené na telefóne
-- ✅ 21 automatizovaných testov (`flutter test`)
-- ✅ overené na telefóne (Android 17): tok tréningu, hlas (Google TTS), uloženie a história po reštarte
-- ⏳ do finálu: doladenie prahov na skutočných klikoch, CI (GitHub Actions),
-  zhodnotenie práce s LLM
+29 automatizovaných testov v `code/app/test/`:
+
+| Súbor | Čo overuje |
+|---|---|
+| `pose_analyzer_test.dart` | uhol v lakti, odklon bokov nezávisle od otočenia obrazu, telo mimo záberu, stojaci človek |
+| `rep_counter_test.dart` | započítanie klikov, šum okolo prahu, *málo dole*, prepadnuté boky, zadok hore, nevystreté ruky |
+| `workout_session_test.dart` | tréner hovorí kliky a chyby, koniec po cieli, telo mimo záberu, mimo polohy kliku |
+| `workout_repository_test.dart` | uloženie a načítanie tréningu v SQLite, štatistiky (rekord, týždeň, dnes), zmazanie |
+| `daily_goal_test.dart` | časy pripomienok (dnešok, prechod cez mesiac), uvoľnenie zámku po splnení cieľa, nastavenia sa prekreslia hneď po zmene |
+| `voice_coach_test.dart` | po reštarte TTS enginu sa tréner pripojí znova; chýbajúci slovenský hlas |
+
+GitHub Actions ([`.github/workflows/projekt.yml`](../../.github/workflows/projekt.yml)) pri každom
+`git push` spustí `flutter analyze` a `flutter test`.
+
+## Zhodnotenie
+
+**Čo sa podarilo**
+
+- Počítanie klikov kamerou priamo v telefóne (ML Kit) s kontrolou formy a hlasovým trénerom –
+  overené na skutočných klikoch (tréning s cieľom 10 sa dopočítal do konca, plytké kliky sa nezapočítali).
+- Logika je oddelená od kamery, takže sa dá testovať bez telefónu a v appke ju vie poháňať aj simulácia.
+- Ošetrené oprávnenie kamery vrátane trvalého odmietnutia a návratu z nastavení.
+- História tréningov v SQLite prežije reštart, obrazovka histórie má stav načítania, chyby aj prázdneho zoznamu.
+
+**Čo sa nepodarilo / slabé miesta**
+
+- Prahy uhlov sú nastavené z niekoľkých testov na jednom človeku. Prah odklonu bokov (20°) je blízko
+  šumu detektora – pri rovnom tele sa raz objavil odklon −24°.
+- Kamera s rozpoznávaním funguje len na Androide (iOS ani web ML Kit v tomto projekte nemajú).
+- Chýba návrh obrazoviek z U2.
+- Práca na projekte prebehla v málo týždňoch (väčšina 7. 12.), nie priebežne počas semestra.
+
+**Možné rozšírenia**
+
+- ďalšie cviky (drepy, plank s meraním času),
+- graf pokroku v histórii,
+- kalibrácia prahov podľa používateľa (prvé 3 kliky ako vzor),
+- export histórie (CSV) alebo záloha do cloudu.
 
 ## Použitie LLM nástrojov
 
@@ -192,4 +268,28 @@ náhľad v prehliadači), `shared_preferences`. Android: `compileSdk 37` (vyžad
 | ladenie chýb | Claude Code, Claude Opus 5.5 | testy, kontrola v prehliadači | prevažný |
 
 Nápad appky (kliky, kontrola formy kamerou, hlasové upozornenia, Android) je môj. História
-promptov: [`prompty.md`](prompty.md). Zhodnotenie práce s nástrojom doplním vo finále.
+promptov: [`prompty.md`](prompty.md). Konfigurácia agenta: [`.claude/`](../../.claude/).
+
+### Zhodnotenie práce s nástrojom
+
+**Kde pomohol:** rýchlo pripravil Android SDK a Flutter projekt, navrhol rozdelenie na vrstvy
+(logika klikov bez závislosti od ML Kit), napísal testy na syntetických dátach a ovládal telefón cez
+USB (inštalácia, screenshoty, logy). Bez neho by som sa za jeden deň nedostal ku kamere s ML Kit.
+
+**Kde navrhol nesprávne riešenie a ako som to zistil:**
+
+- Prvá verzia počítala „klik“ aj pri státí pred kamerou – zistil som to pri prvom teste na telefóne.
+- Po oprave (sklon tela) sa kliky stále počítali **na kolenách** – všimol som si to sám pri skúšaní
+  a musel som to nástroju vytknúť; až potom pribudla kontrola uhla v kolene.
+- Rozloženie na výšku nebolo pri klikoch použiteľné (chodidlá mimo záberu) a náhľad kamery bol orezaný –
+  zistil som to pri skutočných klikoch, nie z testov.
+- Zámok aplikácií v prvej verzii len zavrel zamknutú aplikáciu – STC sa síce spustilo, ale plocha
+  ho hneď prekryla, a nastavenia denného cieľa sa prekreslili až po reštarte appky. Oboje som
+  zistil pri skúšaní na telefóne; príčinu zámku ukázalo poradie udalostí v logoch.
+- Hlasový tréner na telefóne začal hovoriť po anglicky – pôvodný kód nekontroloval, či engine
+  jazyk prijal. Príčinu (reštart TTS enginu) sme našli až v logoch telefónu.
+- Testy prechádzali aj vtedy, keď appka na telefóne nefungovala správne – syntetické dáta nezachytili
+  šum skutočného detektora. Rozhodujúce bolo skúšanie na telefóne.
+
+**Čo som musel kontrolovať sám:** správanie na skutočných klikoch, či sa nepočítajú zlé kliky a či
+hlasový tréner hovorí v správnej chvíli.

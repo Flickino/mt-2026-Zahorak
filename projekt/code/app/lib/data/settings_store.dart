@@ -21,6 +21,18 @@ class SettingsStore {
       countAloud: await _prefs.getBool('count_aloud') ?? d.countAloud,
       formCues: await _prefs.getBool('form_cues') ?? d.formCues,
       speechRate: (rate ?? d.speechRate).clamp(0.3, 0.7),
+      dailyGoal: (await _prefs.getInt('daily_goal') ?? d.dailyGoal).clamp(
+        AppSettings.minTarget,
+        AppSettings.maxDailyGoal,
+      ),
+      reminderOn: await _prefs.getBool('reminder_on') ?? d.reminderOn,
+      reminderMinutes:
+          (await _prefs.getInt('reminder_minutes') ?? d.reminderMinutes).clamp(
+            0,
+            24 * 60 - 1,
+          ),
+      lockOn: await _prefs.getBool('lock_on') ?? d.lockOn,
+      lockedApps: await _prefs.getStringList('locked_apps') ?? d.lockedApps,
     );
   }
 
@@ -29,5 +41,10 @@ class SettingsStore {
     await _prefs.setBool('count_aloud', s.countAloud);
     await _prefs.setBool('form_cues', s.formCues);
     await _prefs.setDouble('speech_rate', s.speechRate);
+    await _prefs.setInt('daily_goal', s.dailyGoal);
+    await _prefs.setBool('reminder_on', s.reminderOn);
+    await _prefs.setInt('reminder_minutes', s.reminderMinutes);
+    await _prefs.setBool('lock_on', s.lockOn);
+    await _prefs.setStringList('locked_apps', s.lockedApps);
   }
 }

@@ -25,3 +25,13 @@ Iba moje prompty. Nástroj: **Claude Code**, model **Claude Opus 5.5**.
 19. možeš a kde su xD rad si ich pozriem *(súhlas so screenshotmi zo záznamu)*
 20. Ešte nie *(push)*
 21. nejaky screenshot kde som dole?
+
+## 18. 12. 2026
+
+22. pozri tu moju aplikaciu či je dostatočna nie ta u9 ale aplikacia
+23. /ponytail:ponytail lite *(prepnutie režimu nástroja)*
+24. podme to dokončiť cele, čo sa da, čo ešte pridať do appky aby bola vhodná?
+25. pridaj tie pripomienky, pridajme to že by appka vedela locknut ine appky ak si neodklikuješ tebou nastavený denný počet, plus TTS sa pokazil a v mobile je v angličtine, mam ho pripojiť? tema je čvičnie
+26. tie nove veci ako denny ciel, pripomienka a zamok appky su unresponsible, teda musim kliknuť a zavrieť a otvoriť appku nech vidím zmenu, PRECO?
+27. Zamok funguje na 50% appka sa sama zatvorí ale notifikacia nepríde a ani nič prečo?
+28. potom commit a push, urob aj figmu prosím ťa

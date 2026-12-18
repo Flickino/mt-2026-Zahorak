@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_lock_label">STC – zámok aplikácií</string>
+    <string name="app_lock_description">Kým neodcvičíš denný cieľ klikov, STC nepustí do aplikácií, ktoré si si vybral. Služba vidí len, ktorá aplikácia je otvorená – obsah obrazovky nečíta ani neposiela.</string>
+</resources>
