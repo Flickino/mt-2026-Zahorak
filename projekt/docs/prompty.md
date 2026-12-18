@@ -35,3 +35,5 @@ Iba moje prompty. Nástroj: **Claude Code**, model **Claude Opus 5.5**.
 26. tie nove veci ako denny ciel, pripomienka a zamok appky su unresponsible, teda musim kliknuť a zavrieť a otvoriť appku nech vidím zmenu, PRECO?
 27. Zamok funguje na 50% appka sa sama zatvorí ale notifikacia nepríde a ani nič prečo?
 28. potom commit a push, urob aj figmu prosím ťa
+29. mam figmu v notebooku
+30. Commitni a pushni

@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2520" height="1100" viewBox="0 0 2520 1100">
+<rect x="0" y="0" width="2520" height="1100" rx="0" fill="#F4F1EF"/>
+<text x="60" y="70" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#2B1D1A" text-anchor="start">STC – Smart Training Coach · hlavný tok</text>
+<text x="60" y="110" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#6B4F47" text-anchor="start">Material Design 3 · tmavá téma (seed deepOrange) · Android · návrh U2 vytvorený dodatočne 18. 12. 2026</text>
+<text x="60" y="154" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#2B1D1A" text-anchor="start">1 Domov</text>
+<text x="570" y="154" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#2B1D1A" text-anchor="start">2 Nový tréning</text>
+<text x="1080" y="154" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#2B1D1A" text-anchor="start">3 Tréning</text>
+<text x="1590" y="154" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#2B1D1A" text-anchor="start">4 Výsledok</text>
+<text x="2100" y="154" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#2B1D1A" text-anchor="start">5 História</text>
+<g id="1 Domov">
+<rect x="60" y="170" width="360" height="780" rx="28" fill="#1A1110" stroke="#000" stroke-width="6"/>
+<text x="84" y="200" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#F1DFDA" text-anchor="start">9:41</text>
+<text x="80" y="262" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#F1DFDA" text-anchor="start">STC</text>
+<text x="80" y="310" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#F1DFDA" text-anchor="start">Smart Training Coach</text>
+<text x="80" y="336" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#D8C2BD" text-anchor="start">Kamera sleduje tvoje kliky, počíta ich</text>
+<text x="80" y="356" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#D8C2BD" text-anchor="start">a hlasom ťa upozorní na chyby.</text>
+<rect x="76" y="380" width="328" height="140" rx="16" fill="#271D1B"/>
+<text x="92" y="410" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#F1DFDA" text-anchor="start">Dnes</text>
+<text x="92" y="454" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="400" fill="#F1DFDA" text-anchor="start">12 / 30 klikov</text>
+<rect x="92" y="472" width="296" height="6" rx="3" fill="#3A2E2B"/>
+<rect x="92" y="472" width="118.4" height="6" rx="3" fill="#FFB4A1"/>
+<text x="92" y="504" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#D8C2BD" text-anchor="start">Do denného cieľa ti chýba 18 klikov.</text>
+<rect x="76" y="536" width="104" height="96" rx="14" fill="#271D1B"/>
+<text x="128" y="582" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="400" fill="#F1DFDA" text-anchor="middle">42</text>
+<text x="128" y="610" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#D8C2BD" text-anchor="middle">Tento týždeň</text>
+<rect x="188" y="536" width="104" height="96" rx="14" fill="#271D1B"/>
+<text x="240" y="582" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="400" fill="#F1DFDA" text-anchor="middle">15</text>
+<text x="240" y="610" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#D8C2BD" text-anchor="middle">Rekord</text>
+<rect x="300" y="536" width="104" height="96" rx="14" fill="#271D1B"/>
+<text x="352" y="582" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="400" fill="#F1DFDA" text-anchor="middle">6</text>
+<text x="352" y="610" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#D8C2BD" text-anchor="middle">Tréningy</text>
+<rect x="76" y="670" width="328" height="60" rx="30.0" fill="#FFB4A1"/>
+<text x="240.0" y="706.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#561F0F" text-anchor="middle">▶  Začať tréning</text>
+<path d="M60,866 H420 V925 Q420,950 395,950 H85 Q60,950 60,925 Z" fill="#271D1B"/>
+<rect x="88" y="878" width="64" height="32" rx="16" fill="#3A2E2B"/>
+<circle cx="120" cy="894" r="9" fill="none" stroke="#F1DFDA" stroke-width="2"/>
+<text x="120" y="930" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#F1DFDA" text-anchor="middle">Tréning</text>
+<circle cx="240" cy="894" r="9" fill="none" stroke="#D8C2BD" stroke-width="2"/>
+<text x="240" y="930" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#D8C2BD" text-anchor="middle">História</text>
+<circle cx="360" cy="894" r="9" fill="none" stroke="#D8C2BD" stroke-width="2"/>
+<text x="360" y="930" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#D8C2BD" text-anchor="middle">Nastavenia</text>
+</g>
+<g id="2 Nový tréning">
+<rect x="570" y="170" width="360" height="780" rx="28" fill="#1A1110" stroke="#000" stroke-width="6"/>
+<text x="594" y="200" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#F1DFDA" text-anchor="start">9:41</text>
+<text x="592" y="262" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#F1DFDA" text-anchor="start">←</text>
+<text x="634" y="262" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#F1DFDA" text-anchor="start">Nový tréning</text>
+<text x="750.0" y="320" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#F1DFDA" text-anchor="middle">Koľko klikov?</text>
+<circle cx="660" cy="380" r="26" fill="#3A2E2B"/>
+<text x="660" y="389" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#F1DFDA" text-anchor="middle">−</text>
+<text x="750.0" y="398" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="400" fill="#F1DFDA" text-anchor="middle">10</text>
+<circle cx="840" cy="380" r="26" fill="#3A2E2B"/>
+<text x="840" y="389" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#F1DFDA" text-anchor="middle">+</text>
+<rect x="598" y="440" width="54" height="34" rx="8" fill="none" stroke="#A08C87" stroke-width="1"/>
+<text x="625" y="463" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#F1DFDA" text-anchor="middle">5</text>
+<rect x="660" y="440" width="54" height="34" rx="8" fill="#3A2E2B"/>
+<text x="687" y="463" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F1DFDA" text-anchor="middle">10</text>
+<rect x="722" y="440" width="54" height="34" rx="8" fill="none" stroke="#A08C87" stroke-width="1"/>
+<text x="749" y="463" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#F1DFDA" text-anchor="middle">15</text>
+<rect x="784" y="440" width="54" height="34" rx="8" fill="none" stroke="#A08C87" stroke-width="1"/>
+<text x="811" y="463" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#F1DFDA" text-anchor="middle">20</text>
+<rect x="846" y="440" width="54" height="34" rx="8" fill="none" stroke="#A08C87" stroke-width="1"/>
+<text x="873" y="463" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#F1DFDA" text-anchor="middle">30</text>
+<text x="590" y="526" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F1DFDA" text-anchor="start">Počítať nahlas</text>
+<rect x="858" y="506" width="52" height="32" rx="16" fill="#FFB4A1"/>
+<circle cx="894" cy="522" r="12" fill="#561F0F"/>
+<text x="590" y="586" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F1DFDA" text-anchor="start">Upozorňovať na chyby formy</text>
+<rect x="858" y="566" width="52" height="32" rx="16" fill="#FFB4A1"/>
+<circle cx="894" cy="582" r="12" fill="#561F0F"/>
+<rect x="586" y="620" width="328" height="72" rx="14" fill="#271D1B"/>
+<text x="606" y="650" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F1DFDA" text-anchor="start">Ako postaviť telefón</text>
+<text x="606" y="672" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#D8C2BD" text-anchor="start">Aby kamera videla celé telo</text>
+<text x="894" y="664" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#D8C2BD" text-anchor="middle">›</text>
+<rect x="586" y="860" width="328" height="56" rx="28.0" fill="#FFB4A1"/>
+<text x="750.0" y="894.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#561F0F" text-anchor="middle">Štart</text>
+</g>
+<g id="3 Tréning">
+<rect x="1080" y="170" width="360" height="780" rx="28" fill="#1A1110" stroke="#000" stroke-width="6"/>
+<text x="1104" y="200" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#F1DFDA" text-anchor="start">9:41</text>
+<text x="1102" y="262" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#F1DFDA" text-anchor="start">←</text>
+<text x="1144" y="262" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#F1DFDA" text-anchor="start">Tréning</text>
+<rect id="Náhľad kamery" x="1096" y="290" width="328" height="330" rx="18" fill="#3D4A3A"/>
+<line x1="1192" y1="486" x2="1198" y2="526" stroke="#7CFFB2" stroke-width="4" stroke-linecap="round"/>
+<line x1="1198" y1="526" x2="1192" y2="562" stroke="#7CFFB2" stroke-width="4" stroke-linecap="round"/>
+<line x1="1192" y1="486" x2="1280" y2="506" stroke="#7CFFB2" stroke-width="4" stroke-linecap="round"/>
+<line x1="1280" y1="506" x2="1336" y2="520" stroke="#7CFFB2" stroke-width="4" stroke-linecap="round"/>
+<line x1="1336" y1="520" x2="1386" y2="532" stroke="#7CFFB2" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1172" cy="470" r="14" fill="none" stroke="#7CFFB2" stroke-width="2"/>
+<circle cx="1172" cy="470" r="4" fill="#FFFFFF"/>
+<circle cx="1192" cy="486" r="4" fill="#FFFFFF"/>
+<circle cx="1198" cy="526" r="4" fill="#FFFFFF"/>
+<circle cx="1192" cy="562" r="4" fill="#FFFFFF"/>
+<circle cx="1280" cy="506" r="4" fill="#FFFFFF"/>
+<circle cx="1336" cy="520" r="4" fill="#FFFFFF"/>
+<circle cx="1386" cy="532" r="4" fill="#FFFFFF"/>
+<rect x="1108" y="302" width="190" height="30" rx="8" fill="#000000"/>
+<text x="1120" y="322" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="start">Lakeť 92° · boky +24°</text>
+<text x="1404" y="370" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#FFFFFF" text-anchor="end">7</text>
+<rect x="1108" y="566" width="304" height="42" rx="10" fill="#B3261E"/>
+<text x="1124" y="593" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="start">Prepadnuté boky – zdvihni boky</text>
+<rect x="1096" y="640" width="328" height="8" rx="4" fill="#3A2E2B"/>
+<rect x="1096" y="640" width="229.6" height="8" rx="4" fill="#FFB4A1"/>
+<text x="1096" y="676" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F1DFDA" text-anchor="start">Čas 0:42</text>
+<text x="1424" y="676" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F1DFDA" text-anchor="end">7 / 10</text>
+<rect x="1096" y="700" width="328" height="84" rx="16" fill="#3A2E2B"/>
+<text x="1116" y="734" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#F1DFDA" text-anchor="start">Prepadnuté boky</text>
+<text x="1116" y="760" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#D8C2BD" text-anchor="start">Zdvihni boky, telo drž rovno.</text>
+<rect x="1096" y="860" width="328" height="56" rx="28.0" fill="none" stroke="#A08C87" stroke-width="1"/>
+<text x="1260.0" y="894.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#FFB4A1" text-anchor="middle">Ukončiť tréning</text>
+</g>
+<g id="4 Výsledok">
+<rect x="1590" y="170" width="360" height="780" rx="28" fill="#1A1110" stroke="#000" stroke-width="6"/>
+<text x="1614" y="200" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#F1DFDA" text-anchor="start">9:41</text>
+<text x="1612" y="262" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#F1DFDA" text-anchor="start">←</text>
+<text x="1654" y="262" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#F1DFDA" text-anchor="start">Výsledok</text>
+<circle cx="1770.0" cy="350" r="44" fill="#3A2E2B"/>
+<path d="M1752.0,328 H1788.0 V344 Q1788.0,360 1770.0,362 Q1752.0,360 1752.0,344 Z" fill="#FFB4A1"/>
+<rect x="1767.0" y="362" width="6" height="10" rx="0" fill="#FFB4A1"/>
+<rect x="1756.0" y="372" width="28" height="6" rx="2" fill="#FFB4A1"/>
+<text x="1770.0" y="436" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#F1DFDA" text-anchor="middle">Cieľ splnený!</text>
+<rect x="1606" y="466" width="328" height="256" rx="16" fill="#271D1B"/>
+<text x="1626" y="504" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#D8C2BD" text-anchor="start">Kliky</text>
+<text x="1914" y="504" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#F1DFDA" text-anchor="end">10 / 10</text>
+<text x="1626" y="548" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#D8C2BD" text-anchor="start">Čas</text>
+<text x="1914" y="548" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#F1DFDA" text-anchor="end">1:12</text>
+<line x1="1626" y1="582" x2="1914" y2="582" stroke="#3A2E2B" stroke-width="1" stroke-linecap="round"/>
+<text x="1626" y="614" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#F1DFDA" text-anchor="start">Chyby formy</text>
+<text x="1626" y="648" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#D8C2BD" text-anchor="start">Prepadnuté boky</text>
+<text x="1914" y="648" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#F1DFDA" text-anchor="end">2×</text>
+<text x="1626" y="684" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#D8C2BD" text-anchor="start">Málo dole</text>
+<text x="1914" y="684" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#F1DFDA" text-anchor="end">1×</text>
+<rect x="1606" y="860" width="158.0" height="56" rx="28.0" fill="none" stroke="#A08C87" stroke-width="1"/>
+<text x="1685.0" y="894.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#FFB4A1" text-anchor="middle">Zahodiť</text>
+<rect x="1776.0" y="860" width="158.0" height="56" rx="28.0" fill="#FFB4A1"/>
+<text x="1855.0" y="894.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#561F0F" text-anchor="middle">Uložiť</text>
+</g>
+<g id="5 História">
+<rect x="2100" y="170" width="360" height="780" rx="28" fill="#1A1110" stroke="#000" stroke-width="6"/>
+<text x="2124" y="200" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#F1DFDA" text-anchor="start">9:41</text>
+<text x="2120" y="262" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#F1DFDA" text-anchor="start">História</text>
+<circle cx="2144" cy="328" r="20" fill="#3A2E2B"/>
+<text x="2144" y="334" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F1DFDA" text-anchor="middle">10</text>
+<text x="2180" y="322" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F1DFDA" text-anchor="start">Dnes 18:20</text>
+<text x="2180" y="344" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#D8C2BD" text-anchor="start">10 klikov · 2 chyby formy</text>
+<text x="2432" y="334" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#D8C2BD" text-anchor="middle">›</text>
+<line x1="2180" y1="370" x2="2444" y2="370" stroke="#3A2E2B" stroke-width="1" stroke-linecap="round"/>
+<circle cx="2144" cy="412" r="20" fill="#3A2E2B"/>
+<text x="2144" y="418" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F1DFDA" text-anchor="middle">15</text>
+<text x="2180" y="406" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F1DFDA" text-anchor="start">Včera 19:05</text>
+<text x="2180" y="428" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#D8C2BD" text-anchor="start">15 klikov · bez chýb</text>
+<text x="2432" y="418" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#D8C2BD" text-anchor="middle">›</text>
+<line x1="2180" y1="454" x2="2444" y2="454" stroke="#3A2E2B" stroke-width="1" stroke-linecap="round"/>
+<circle cx="2144" cy="496" r="20" fill="#3A2E2B"/>
+<text x="2144" y="502" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F1DFDA" text-anchor="middle">8</text>
+<text x="2180" y="490" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F1DFDA" text-anchor="start">Po 16. 12. 07:30</text>
+<text x="2180" y="512" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#D8C2BD" text-anchor="start">8 klikov · 1 chyba formy</text>
+<text x="2432" y="502" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#D8C2BD" text-anchor="middle">›</text>
+<line x1="2180" y1="538" x2="2444" y2="538" stroke="#3A2E2B" stroke-width="1" stroke-linecap="round"/>
+<circle cx="2144" cy="580" r="20" fill="#3A2E2B"/>
+<text x="2144" y="586" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F1DFDA" text-anchor="middle">12</text>
+<text x="2180" y="574" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#F1DFDA" text-anchor="start">Ne 15. 12. 20:10</text>
+<text x="2180" y="596" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#D8C2BD" text-anchor="start">12 klikov · bez chýb</text>
+<text x="2432" y="586" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#D8C2BD" text-anchor="middle">›</text>
+<text x="2280.0" y="690" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#A08C87" text-anchor="middle">Prázdny stav: „Zatiaľ žiadny tréning“</text>
+<path d="M2100,866 H2460 V925 Q2460,950 2435,950 H2125 Q2100,950 2100,925 Z" fill="#271D1B"/>
+<circle cx="2160" cy="894" r="9" fill="none" stroke="#D8C2BD" stroke-width="2"/>
+<text x="2160" y="930" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#D8C2BD" text-anchor="middle">Tréning</text>
+<rect x="2248" y="878" width="64" height="32" rx="16" fill="#3A2E2B"/>
+<circle cx="2280" cy="894" r="9" fill="none" stroke="#F1DFDA" stroke-width="2"/>
+<text x="2280" y="930" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#F1DFDA" text-anchor="middle">História</text>
+<circle cx="2400" cy="894" r="9" fill="none" stroke="#D8C2BD" stroke-width="2"/>
+<text x="2400" y="930" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#D8C2BD" text-anchor="middle">Nastavenia</text>
+</g>
+<line x1="430" y1="560.0" x2="556" y2="560.0" stroke="#6B4F47" stroke-width="3" stroke-linecap="round"/>
+<path d="M556,551.0 L568,560.0 L556,569.0 Z" fill="#6B4F47"/>
+<rect x="433.0" y="516.0" width="124" height="30" rx="15" fill="#FFFFFF" stroke="#6B4F47" stroke-width="1"/>
+<text x="495.0" y="536.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#3B2A26" text-anchor="middle">Začať tréning</text>
+<line x1="940" y1="560.0" x2="1066" y2="560.0" stroke="#6B4F47" stroke-width="3" stroke-linecap="round"/>
+<path d="M1066,551.0 L1078,560.0 L1066,569.0 Z" fill="#6B4F47"/>
+<rect x="943.0" y="516.0" width="124" height="30" rx="15" fill="#FFFFFF" stroke="#6B4F47" stroke-width="1"/>
+<text x="1005.0" y="536.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#3B2A26" text-anchor="middle">Štart</text>
+<text x="1005.0" y="586.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B4F47" text-anchor="middle">povolenie kamery</text>
+<line x1="1450" y1="560.0" x2="1576" y2="560.0" stroke="#6B4F47" stroke-width="3" stroke-linecap="round"/>
+<path d="M1576,551.0 L1588,560.0 L1576,569.0 Z" fill="#6B4F47"/>
+<rect x="1453.0" y="516.0" width="124" height="30" rx="15" fill="#FFFFFF" stroke="#6B4F47" stroke-width="1"/>
+<text x="1515.0" y="536.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#3B2A26" text-anchor="middle">cieľ / Ukončiť</text>
+<line x1="1960" y1="560.0" x2="2086" y2="560.0" stroke="#6B4F47" stroke-width="3" stroke-linecap="round"/>
+<path d="M2086,551.0 L2098,560.0 L2086,569.0 Z" fill="#6B4F47"/>
+<rect x="1963.0" y="516.0" width="124" height="30" rx="15" fill="#FFFFFF" stroke="#6B4F47" stroke-width="1"/>
+<text x="2025.0" y="536.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#3B2A26" text-anchor="middle">Uložiť</text>
+<text x="2025.0" y="586.0" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B4F47" text-anchor="middle">→ História (lišta)</text>
+<text x="60" y="1020" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#6B4F47" text-anchor="start">Ďalšie obrazovky v appke: Ako postaviť telefón (z Nového tréningu), Detail tréningu (z Histórie), Nastavenia a Zamknuté aplikácie (dolná lišta).</text>
+</svg>

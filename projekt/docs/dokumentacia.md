@@ -166,15 +166,13 @@ Zamknutá aplikácia ──(služba zámku)──▶ STC: hláška ──Začať
 
 ### Návrh obrazoviek (U2)
 
-Úlohu U2 (návrh v nástroji na návrh UI) som neodovzdal, takže návrh, s ktorým by sa dali obrazovky
-porovnať, v repozitári nie je. Obrazovky vznikli priamo v kóde podľa **Material Design 3**
-(štandardné prvky Flutteru: `NavigationBar`, `Card`, `FilledButton`, `ListTile`, dialógy). Odchýlky
-od pôvodnej predstavy, ktoré vznikli pri testoch na telefóne:
+Návrh hlavného toku (5 obrazoviek, Material Design 3) je v [`ulohy/u2/navrh.md`](../../ulohy/u2/navrh.md)
+a ako [SVG na import do Figmy](../../ulohy/u2/stc-navrh.svg). **Vznikol dodatočne 18. 12. 2026** –
+úlohu U2 som v termíne neodovzdal a obrazovky najprv vznikli priamo v kóde. Odchýlky appky od návrhu:
 
 - **Tréning je na šírku** – na výšku sa celé telo pri klikoch do záberu nezmestí.
 - **Náhľad kamery bez orezania** – cvičenec vidí, keď mu chodidlá vypadnú zo záberu.
-- **Na obrazovke tréningu je aktuálny uhol v lakti a odklon bokov** – pomáha pri ladení prahov.
-- Pribudla obrazovka **Ako postaviť telefón**.
+- Pribudli obrazovky **Detail tréningu**, **Nastavenia** a **Zamknuté aplikácie** (mimo hlavného toku).
 
 ## Screenshoty
 
@@ -246,7 +244,7 @@ GitHub Actions ([`.github/workflows/projekt.yml`](../../.github/workflows/projek
 - Prahy uhlov sú nastavené z niekoľkých testov na jednom človeku. Prah odklonu bokov (20°) je blízko
   šumu detektora – pri rovnom tele sa raz objavil odklon −24°.
 - Kamera s rozpoznávaním funguje len na Androide (iOS ani web ML Kit v tomto projekte nemajú).
-- Chýba návrh obrazoviek z U2.
+- Návrh obrazoviek z U2 vznikol až dodatočne, nie pred implementáciou.
 - Práca na projekte prebehla v málo týždňoch (väčšina 7. 12.), nie priebežne počas semestra.
 
 **Možné rozšírenia**
