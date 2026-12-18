@@ -2,4 +2,4 @@ Meno a priezvisko: Martin Záhorák
 Forma štúdia: denná
 Názov projektu: STC – Smart Training Coach
 Téma: cvičenie
-Odovzdané úlohy: U4, U6, U7, U9
+Odovzdané úlohy: U2, U4, U6, U7, U9

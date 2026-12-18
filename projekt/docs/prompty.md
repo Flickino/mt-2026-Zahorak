@@ -39,3 +39,5 @@ Iba moje prompty. Nástroj: **Claude Code**, model **Claude Opus 5.5**.
 30. Commitni a pushni
 31. takže mame hotovo?
 32. importuj to do figmy a daj link urob to a dokonči u9 však je hotova prečo nie je na maine. aj prezentáciu sprav
+33. Áno, zapni *(zdieľanie Figmy odkazom)*
+34. dorob všetko a daj mi vedieť ked to bude done

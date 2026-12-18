@@ -8,7 +8,8 @@
   `OutlinedButton`, prepínače, výberové čipy, zoznam.
 - **Figma:** [STC – návrh hlavného toku (U2)](https://www.figma.com/design/KGFa3lnBiuGVIbqquodJwG/STC-%E2%80%93-n%C3%A1vrh-hlavn%C3%A9ho-toku--U2-) – SVG importované ako frame 2520×1100,
   texty a tvary sú upraviteľné vrstvy.
-- **Súbory:** [`stc-navrh.svg`](stc-navrh.svg) – zdroj importu do Figmy, [`stc-navrh.png`](stc-navrh.png) – náhľad.
+- **Súbory:** [`stc-navrh.pdf`](stc-navrh.pdf) – obrazovky s prechodmi na jednej strane,
+  [`stc-navrh.svg`](stc-navrh.svg) – zdroj importu do Figmy, [`stc-navrh.png`](stc-navrh.png) – náhľad.
   SVG generuje [`generuj_navrh.py`](generuj_navrh.py) (`python3 generuj_navrh.py stc-navrh.svg`).
 - **Nástroj a model:** Claude Code, Claude Opus 5.5 – vygeneroval SVG podľa mojej appky a zadania
   a vložil ho do Figmy cez webový prehliadač (v mojom prihlásenom účte).
