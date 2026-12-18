@@ -167,7 +167,7 @@ Zamknutá aplikácia ──(služba zámku)──▶ STC: hláška ──Začať
 ### Návrh obrazoviek (U2)
 
 Návrh hlavného toku (5 obrazoviek, Material Design 3) je v [`ulohy/u2/navrh.md`](../../ulohy/u2/navrh.md)
-a ako [SVG na import do Figmy](../../ulohy/u2/stc-navrh.svg). **Vznikol dodatočne 18. 12. 2026** –
+vo [Figme](https://www.figma.com/design/KGFa3lnBiuGVIbqquodJwG/STC-%E2%80%93-n%C3%A1vrh-hlavn%C3%A9ho-toku--U2-) (zdroj: [SVG](../../ulohy/u2/stc-navrh.svg)). **Vznikol dodatočne 18. 12. 2026** –
 úlohu U2 som v termíne neodovzdal a obrazovky najprv vznikli priamo v kóde. Odchýlky appky od návrhu:
 
 - **Tréning je na šírku** – na výšku sa celé telo pri klikoch do záberu nezmestí.

@@ -39,3 +39,4 @@ Nástroj: Claude Code. Iba moje prompty, v poradí, ako som ich písal.
 13. netreba video tohto ig
 14. Áno, commitni
 15. Áno, pushni
+16. importuj to do figmy a daj link urob to a dokonči u9 však je hotova prečo nie je na maine. aj prezentáciu sprav *(zlúčenie etapy 3 do main)*

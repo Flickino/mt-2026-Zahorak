@@ -37,3 +37,5 @@ Iba moje prompty. Nástroj: **Claude Code**, model **Claude Opus 5.5**.
 28. potom commit a push, urob aj figmu prosím ťa
 29. mam figmu v notebooku
 30. Commitni a pushni
+31. takže mame hotovo?
+32. importuj to do figmy a daj link urob to a dokonči u9 však je hotova prečo nie je na maine. aj prezentáciu sprav
