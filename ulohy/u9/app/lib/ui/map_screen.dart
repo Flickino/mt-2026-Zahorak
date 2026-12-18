@@ -1,12 +1,15 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../device/device_signals.dart';
+import '../device/step_counter.dart';
 import '../location/location_access.dart';
 import '../model/parking.dart';
+import '../routing/walk_graph_source.dart';
+import '../state/finder_helper.dart';
 import '../state/tracking_controller.dart';
 import '../util/format.dart';
 import 'widgets/location_widgets.dart';
@@ -23,7 +26,16 @@ class MapScreen extends StatefulWidget {
     required this.parking,
     this.simulated = false,
     this.showTiles = true,
+    this.graphs,
+    this.signals = const ChannelDeviceSignals(),
+    this.steps = const ChannelStepCounter(),
   });
+
+  /// Glyph / blesk / vibrácie.
+  final DeviceSignals signals;
+
+  /// Krokomer.
+  final StepCounter steps;
 
   final LocationAccess access;
   final Parking parking;
@@ -33,6 +45,9 @@ class MapScreen extends StatefulWidget {
 
   /// V testoch bez siete sa podklad mapy nenačítava.
   final bool showTiles;
+
+  /// Mapa chodníkov pre trasu A* (null = len priama čiara).
+  final WalkGraphSource? graphs;
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -46,6 +61,15 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   late final TrackingController _tracking = TrackingController(
     access: widget.access,
     car: _car,
+    loadGraph: widget.graphs == null ? null : () => widget.graphs!.forCar(_car),
+    covers: widget.graphs == null
+        ? null
+        : (me) => widget.graphs!.covers(_car, me),
+  );
+  late final FinderHelper _helper = FinderHelper(
+    signals: widget.signals,
+    counter: widget.steps,
+    simulated: widget.simulated,
   );
   final _map = MapController();
 
@@ -54,14 +78,20 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
 
   /// Kamera ide za mnou (po „Na mňa“, kým používateľ mapou nepohne).
   bool _follow = false;
-  bool _wasNear = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _tracking.addListener(_onTracking);
-    _tracking.start();
+    _startAll();
+  }
+
+  /// Najprv poloha (prípadný dialóg povolenia), potom pomocník – aby sa
+  /// dva systémové dialógy (poloha, krokomer) nebili.
+  Future<void> _startAll() async {
+    await _tracking.start();
+    if (mounted) await _helper.start();
   }
 
   @override
@@ -69,6 +99,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _tracking.removeListener(_onTracking);
     _tracking.dispose(); // ukončí odber polohy
+    _helper.dispose(); // vypne Glyph a krokomer
     _map.dispose();
     super.dispose();
   }
@@ -81,8 +112,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       case AppLifecycleState.hidden:
       case AppLifecycleState.paused:
         _tracking.stop();
+        _helper.stop();
       case AppLifecycleState.resumed:
-        _tracking.start();
+        _startAll();
       case AppLifecycleState.inactive:
       case AppLifecycleState.detached:
         break;
@@ -99,9 +131,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         _map.move(me, _map.camera.zoom);
       }
     }
-    final near = _tracking.nearCar;
-    if (near && !_wasNear) HapticFeedback.heavyImpact();
-    _wasNear = near;
+    _helper.update(_tracking);
   }
 
   void _onMapReady() {
@@ -123,7 +153,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     final padding = MediaQuery.paddingOf(context);
     _map.fitCamera(
       CameraFit.coordinates(
-        coordinates: [me, _car],
+        coordinates: _tracking.route?.points ?? [me, _car],
         padding: EdgeInsets.fromLTRB(56, 200 + padding.top, 56, 150),
         maxZoom: 18,
       ),
@@ -156,7 +186,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         ],
       ),
       body: ListenableBuilder(
-        listenable: _tracking,
+        listenable: Listenable.merge([_tracking, _helper]),
         builder: (context, _) {
           final me = _tracking.me;
           final accuracy = _tracking.position?.accuracy ?? 0;
@@ -187,14 +217,14 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                     PolylineLayer(
                       polylines: [
                         Polyline(
-                          points: [me, _car],
+                          points: _tracking.route?.points ?? [me, _car],
                           strokeWidth: 5,
                           color: scheme.primary,
                           borderStrokeWidth: 2,
                           borderColor: Colors.white,
-                          pattern: StrokePattern.dashed(
-                            segments: const [14, 10],
-                          ),
+                          pattern: _tracking.route != null
+                              ? const StrokePattern.solid()
+                              : StrokePattern.dashed(segments: const [14, 10]),
                         ),
                       ],
                     ),
@@ -269,8 +299,78 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
             : 'Hľadám tvoju polohu…',
       );
     }
-    if (_tracking.nearCar) return _NearCarCard(distance: d);
-    return _DistanceCard(distance: d, live: _tracking.isListening);
+    final card = _tracking.nearCar
+        ? _NearCarCard(distance: d)
+        : _DistanceCard(
+            distance: _tracking.remainingMeters ?? d,
+            live: _tracking.isListening,
+            note: _routeNote(),
+          );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [card, _helperBar()],
+    );
+  }
+
+  /// Pomocník zariadenia: Glyph / blesk a krokomer.
+  Widget _helperBar() {
+    final h = _helper;
+    final remaining = _tracking.remainingMeters;
+    final String glyphText;
+    final IconData glyphIcon;
+    if (h.glyphReady) {
+      glyphIcon = Icons.light_mode;
+      glyphText = h.signalling
+          ? 'Glyph bliká'
+          : 'Glyph ${h.glyphPercent ?? 0} % cesty';
+    } else {
+      glyphIcon = Icons.flashlight_on;
+      glyphText = h.glyph.device == null
+          ? 'Bez Glyph – pri aute blesk'
+          : 'Glyph nepripojený – pri aute blesk';
+    }
+    final String stepsText;
+    if (h.stepsActive) {
+      final left = remaining == null || _tracking.nearCar
+          ? ''
+          : ' · ešte ~${h.walk.remaining(remaining)}';
+      stepsText =
+          '${h.walk.taken} krokov$left${widget.simulated ? ' (sim.)' : ''}';
+    } else {
+      stepsText = h.stepsProblem ?? 'Krokomer…';
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        children: [
+          Chip(
+            key: const Key('glyph-chip'),
+            avatar: Icon(glyphIcon, size: 18),
+            label: Text(glyphText),
+            visualDensity: VisualDensity.compact,
+          ),
+          Chip(
+            key: const Key('steps-chip'),
+            avatar: const Icon(Icons.directions_walk, size: 18),
+            label: Text(stepsText),
+            visualDensity: VisualDensity.compact,
+          ),
+        ],
+      ),
+    );
+  }
+
+  String? _routeNote() {
+    return switch (_tracking.routeStatus) {
+      RouteStatus.off => null,
+      RouteStatus.loading => 'Načítavam mapu chodníkov…',
+      RouteStatus.ready => 'po chodníkoch (A*)',
+      RouteStatus.unavailable =>
+        '${_tracking.routeError ?? 'Trasa nie je k dispozícii'} – vzdušnou čiarou',
+    };
   }
 
   Widget _buttons(bool haveMe) {
@@ -327,10 +427,13 @@ class _WaitingCard extends StatelessWidget {
 }
 
 class _DistanceCard extends StatelessWidget {
-  const _DistanceCard({required this.distance, required this.live});
+  const _DistanceCard({required this.distance, required this.live, this.note});
 
   final double distance;
   final bool live;
+
+  /// Ako je vzdialenosť meraná (po trase / vzdušne).
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -360,6 +463,12 @@ class _DistanceCard extends StatelessWidget {
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
+                  if (note != null)
+                    Text(
+                      note!,
+                      key: const Key('route-note'),
+                      style: theme.textTheme.bodySmall,
+                    ),
                 ],
               ),
             ),

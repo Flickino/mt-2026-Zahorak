@@ -6,10 +6,13 @@ plugins {
 
 android {
     namespace = "sk.ucm.mt.zaparkoval"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 a androidx.core 1.19 vyžadujú kompiláciu proti API 37.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // flutter_local_notifications (plánované pripomienky lístka) potrebuje desugaring.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -46,4 +49,10 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Nothing Glyph Developer Kit (https://github.com/Nothing-Developer-Programme/Glyph-Developer-Kit)
+    implementation(files("libs/glyph-matrix-sdk-2.0.aar"))
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

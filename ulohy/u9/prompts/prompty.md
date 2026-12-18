@@ -32,3 +32,10 @@ Nástroj: Claude Code. Iba moje prompty, v poradí, ako som ich písal.
    Urob screenrecord so simulovanou trasou k autu až po text "Si pri aute"
    Potom check a opýtať sa na commit.
 8. commit plus puš aj s commitom z prvej etapy
+9. Áno, pushni všetko
+10. Etapa 3: vieme prerobiť  tu čiaru k autu v mape k najdeniu Najbližšiej trasy? Neviem či je A* alebo chceme používať kombinaciu dvoch, to narvrhni v odpovedi. Idealne by som pridal takého pomocníka ktorý využíva funkciu zariadenia ako takého. Mam nothing daj mi že ked budem v situacii "Si pri aute" bude blikať glyph. Ešte chcem niečo pridať daj navrhy a či je všetko tu napísane zrealizovatelne
+11. tak skusme tu mapu ale dajme to ako test branch + Glyph sdk podporujem moj "Nothing A069" je Nothing 4A, skusme to skombinovať s krokomerom a parkovací listok, idealne prepojiť s datamesta trnava ak je to možne?
+12. urchli to
+13. netreba video tohto ig
+14. Áno, commitni
+15. Áno, pushni

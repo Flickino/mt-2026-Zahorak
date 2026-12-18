@@ -15,7 +15,12 @@ class SimulatedLocationService implements LocationService {
     this._real, {
     required this.target,
     this.tick = const Duration(milliseconds: 500),
+    this.planner,
   });
+
+  /// Ak je zadaný, simulácia ide po trase z plánovača (A* po chodníkoch)
+  /// od prvého bodu [routeTo] k autu; inak po priamych úsekoch [routeTo].
+  final Future<List<LatLng>?> Function(LatLng from, LatLng car)? planner;
 
   final LocationService _real;
 
@@ -45,7 +50,7 @@ class SimulatedLocationService implements LocationService {
     final car = target();
     if (car == null) return _real.positionStream();
 
-    final route = routeTo(car);
+    var route = routeTo(car);
     var here = route.first;
     var next = 1;
     Timer? timer;
@@ -77,8 +82,20 @@ class SimulatedLocationService implements LocationService {
     }
 
     controller = StreamController<Position>(
-      onListen: () {
+      onListen: () async {
         emit();
+        List<LatLng>? planned;
+        try {
+          planned = await planner?.call(here, car);
+        } on Object {
+          planned = null; // bez trasy ideme po priamych úsekoch
+        }
+        if (planned != null && planned.length > 1) {
+          // Posledný bod nie presne na aute, ale kúsok vedľa neho.
+          route = [...planned.sublist(0, planned.length - 1), route.last];
+          next = 1;
+        }
+        if (controller.isClosed || !controller.hasListener) return;
         timer = Timer.periodic(tick, (_) => step());
       },
       // Zrušenie odberu zastaví aj simuláciu – rovnako ako pri skutočnej GPS.

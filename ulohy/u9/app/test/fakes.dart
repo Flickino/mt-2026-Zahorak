@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import 'package:geolocator/geolocator.dart';
+import 'package:zaparkoval/device/device_signals.dart';
+import 'package:zaparkoval/device/step_counter.dart';
 import 'package:zaparkoval/location/location_service.dart';
+import 'package:zaparkoval/state/ticket_reminder.dart';
 
 Position fakePosition(double lat, double lon, {double accuracy = 8}) =>
     Position(
@@ -107,4 +110,104 @@ class FakeLocationService implements LocationService {
     locationSettingsOpened++;
     return true;
   }
+}
+
+/// Falošný Glyph / blesk / vibrácie – zapisuje, čo appka zavolala.
+class FakeDeviceSignals implements DeviceSignals {
+  FakeDeviceSignals({this.hasGlyph = true});
+
+  final bool hasGlyph;
+  bool open = false;
+  final calls = <String>[];
+  final progress = <int>[];
+
+  @override
+  Future<GlyphStatus> glyphStatus() async => hasGlyph
+      ? GlyphStatus(
+          device: 'A069',
+          connected: true,
+          registered: true,
+          sessionOpen: open,
+        )
+      : GlyphStatus.none;
+
+  @override
+  Future<bool> glyphOpen() async {
+    calls.add('open');
+    open = hasGlyph;
+    return open;
+  }
+
+  @override
+  Future<void> glyphClose() async {
+    calls.add('close');
+    open = false;
+  }
+
+  @override
+  Future<bool> glyphProgress(int percent) async {
+    progress.add(percent);
+    return open;
+  }
+
+  @override
+  Future<bool> glyphBlink({int periodMs = 700, int cycles = 20}) async {
+    calls.add('blink');
+    return open;
+  }
+
+  @override
+  Future<void> glyphOff() async => calls.add('off');
+
+  @override
+  Future<bool> torchBlink({int times = 6}) async {
+    calls.add('torch');
+    return true;
+  }
+
+  @override
+  Future<void> vibrate(List<int> pattern) async => calls.add('vibrate');
+}
+
+/// Falošný krokomer – test posiela celkový počet krokov.
+class FakeStepCounter implements StepCounter {
+  bool available = true;
+  bool granted = true;
+  bool answer = true;
+  int requests = 0;
+  final controller = StreamController<int>.broadcast();
+
+  @override
+  Future<(bool, bool)> status() async => (available, granted);
+
+  @override
+  Future<bool> requestPermission() async {
+    requests++;
+    granted = answer;
+    return answer;
+  }
+
+  @override
+  Stream<int> steps() => controller.stream;
+}
+
+/// Zapisuje plánovanie pripomienok lístka.
+class FakeTicketReminder implements TicketReminder {
+  bool exact = true;
+  final scheduled = <DateTime>[];
+  int cancels = 0;
+  int exactRequests = 0;
+
+  @override
+  Future<void> schedule(DateTime paidUntil, {required DateTime now}) async =>
+      scheduled.add(paidUntil);
+
+  @override
+  Future<void> cancel() async => cancels++;
+
+  @override
+  Future<bool> canBeExact() async => exact;
+
+  @override
+  Future<void> requestExact() async => exactRequests++;
 }
